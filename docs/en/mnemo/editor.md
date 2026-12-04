@@ -46,7 +46,7 @@ A screen is the operator's view in Runtime. It is drawn in the Studio graphic ed
 
 This document covers folder screens and their purpose, as well as working in the editor itself: the editor window, the canvas, selection, properties, alignment, grouping, saving and showing the screen in Runtime. The elements are described in [Graphic elements](graphics.md), [Buttons and value input](controls.md), [Selection from lists](lists.md) and [Dial and linear gauges](gauges.md).
 
-The running example is the folder `mnemo_demo`: the main screen `screen` made of two rectangles and an ellipse, the additional screen `view2` "Насос" (Pump) embedded into `screen`, and the prototype `demo_pump` with the instance `pump_1`.
+The running example is the folder `mnemo_demo`: the main screen `screen` made of two rectangles and an ellipse, the additional screen `view2` "Pump" embedded into `screen`, and the prototype `demo_pump` with the instance `pump_1`.
 
 You will need access to Studio (`http://<server>:9000/fp/studio`) with an account that is allowed to change the project.
 
@@ -66,7 +66,7 @@ Open the folder in the project tree with a double click and press **Screen**. Th
 
 Each row is a separate screen with its own content: elements drawn in `screen` do not appear in `view1`, and vice versa.
 
-Until a screen is saved its row is grey, and preview and delete are unavailable. After the first save the name field becomes editable: enter a meaningful name (`Обзор` in the example) and press **save**. The name is shown in the "Views" window and in the editor title; the slot name (`screen`, `view1`…) does not change.
+Until a screen is saved its row is grey, and preview and delete are unavailable. After the first save the name field becomes editable: enter a meaningful name (`Overview` in the example) and press **save**. The name is shown in the "Views" window and in the editor title; the slot name (`screen`, `view1`…) does not change.
 
 ## What the screens are for
 
@@ -84,7 +84,7 @@ Any saved screen, `settings` included, can be chosen in **Folder Screen** and in
 
 The **Folder Screen** element (**Controls** palette) shows a screen of any folder inside another screen. This way the same picture (a unit, an assembly, a legend) is drawn once and shown on several screens.
 
-1. Draw and save the screen to embed — one of `view1`…`view15` of any folder — and give it a name in the "Views" window. In the example it is `view2` of the folder `mnemo_demo` named `Насос`.
+1. Draw and save the screen to embed — one of `view1`…`view15` of any folder — and give it a name in the "Views" window. In the example it is `view2` of the folder `mnemo_demo` named `Pump`.
 2. Open the screen you embed into and drag **Folder Screen** onto the canvas. Until a screen is chosen, the element reads "Screen folder is undefined" and "View is undefined".
 3. In the **Properties** panel open the **settings** group. In the `folder_list` property press the magnifier and choose the folder in the project tree (**OK**), then choose the screen in the **View** list. The list shows the saved screens of that folder by name; the screen you are editing is not in it.
 4. Set the position and size of the element in the **geometry** group and save.
@@ -133,7 +133,7 @@ Four panels lie on top of the canvas. Drag them by the title, close them with th
 |---|---|---|
 | **Primitives** | **Drawing** | Shapes: rectangle, image, polyline, connector polyline, polygon, ellipse (see [Graphic elements](graphics.md)) |
 | **Controls** | **Control elements** | [Input fields, buttons](controls.md), [lists](lists.md), [indicators](gauges.md), [alarms and trends](alarms_trends.md) and other elements |
-| **Reports** | **Report items** | Date pickers, data sources, grid, [bar chart](gauges.md#bar-chart) |
+| **Reports** | **Report items** | Date pickers, [multiple selection from a list](lists.md), data sources, grid, [bar chart](gauges.md#bar-chart) |
 | **Properties** | **Properties** | Properties of the selected element |
 
 Panel positions and visibility are remembered per user and restored the next time the editor opens.
@@ -253,9 +253,9 @@ Save the screen with Ctrl + S or the **Save** button. After saving the button st
 
 The **Проверить зависимости** button checks that the project objects referenced by the screen elements exist. If there are no broken references, a message says so.
 
-**Closing.** **Close** on the toolbar closes the screen, the cross in the title closes the whole editor. If there are unsaved changes, the editor asks whether to save them: **yes** saves and closes, **no** asks to confirm closing without saving.
+**Closing.** **Close** on the toolbar closes the screen, the cross in the title closes the whole editor. If there are unsaved changes, the editor asks "<path> - save changes?": **yes** saves and closes, **no** asks to confirm closing without saving.
 
-**Autosave.** Once a minute the editor stores a copy of the changed screen for the current user. If work was interrupted without saving (tab closed, session lost), the next time the screen is opened the editor offers to restore the unsaved copy. **yes** opens the copy, **no** opens the last saved version. Save a restored copy as usual.
+**Autosave.** Once a minute the editor stores a copy of the changed screen for the current user. If work was interrupted without saving (tab closed, session lost), the next time the screen is opened the editor asks "Unsaved copy found, restore?". **yes** opens the copy, **no** opens the last saved version. Save a restored copy as usual.
 
 ## Exporting and importing a screen
 
@@ -275,7 +275,7 @@ The screen is released when it is closed in the editor or when the browser tab i
 
 ## The screen in Runtime
 
-In Runtime (`http://<server>:9000/fp/runtime`) open the menu, then **Screens**. The list shows the project folders that have a saved `screen`. A click on a folder opens that screen; the folder path is shown in the top bar. Embedded screens (Folder Screen) and Prototype elements are visible inside it: in the picture, the bottom row shows `view2` "Насос" on the left and the `demo_pump` prototype screen on the right.
+In Runtime (`http://<server>:9000/fp/runtime`) open the menu, then **Screens**. The list shows the project folders that have a saved `screen`. A click on a folder opens that screen; the folder path is shown in the top bar. Embedded screens (Folder Screen) and Prototype elements are visible inside it: in the picture, the bottom row shows `view2` "Pump" on the left and the `demo_pump` prototype screen on the right.
 
 ![The screen in Runtime](images/editor_09_runtime.png)
 

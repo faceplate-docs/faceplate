@@ -161,11 +161,9 @@ On the radial and linear gauges parts of the scale can be painted in their own c
 
 ![Color zones of the linear gauge](images/gauges_02_limits.png)
 
-Each `limits` row is one zone: start, end and color. Start and end are given in scale units, not in percent. Typing into the empty bottom row adds a zone, the bin deletes it. The color is chosen by clicking the color field (see [Graphic elements, section "Choosing a color"](graphics.md#choosing-a-color)). The `limits_width` property sets the thickness of the zone strip.
+The screenshot shows the example thermometer selected, scale 0–120 °C. Its **limits** group has two rows, one per zone: 80–100 in yellow and 100–120 in red. A new gauge comes with the zones 60–80 and 80–100; for the thermometer they were moved to fit its scale, and the colors were chosen by clicking the color field (see [Graphic elements, section "Choosing a color"](graphics.md#choosing-a-color)). The empty bottom row is the place for one more zone. The thickness of the zone strip is set by `limits_width`.
 
-A new gauge is created with two zones: 60–80 yellow and 80–100 red. If your scale is different, adjust them to your range.
-
-In the example:
+Zones of both example gauges:
 
 | Gauge | Yellow zone | Red zone |
 |---|---|---|

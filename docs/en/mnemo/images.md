@@ -111,7 +111,7 @@ One file is uploaded at a time. The picture name in the library is the file name
 
 Names inside one folder are unique. If the folder already has a picture or a folder with this name, the upload is not done and an **ERROR!** window with the text `{not_unique,<<"<name>">>}` appears. Rename the file or upload it to another folder.
 
-The picture is shown by the browser, so any format the browser can display will do. SVG, PNG, JPG, GIF, BMP, WEBP and ICO have been checked: pictures of these formats are shown the same way in the editor and in Runtime. Formats that browsers do not display (for example, TIFF) are uploaded but are not visible on the screen.
+The picture is shown by the browser, so any format the browser can display will do. SVG, PNG, JPG, GIF, BMP, WEBP and ICO pictures are shown the same way in the editor and in Runtime. Formats that browsers do not display (for example, TIFF) are uploaded but are not visible on the screen.
 
 **Which format to choose.** The element stretches the picture to its size. SVG scales without loss of quality, so SVG is more convenient for equipment drawn at different sizes on different screens. Raster formats (PNG, JPG) suit photos and textures; upload them at the size they will have on the screen, otherwise the picture becomes blurry when enlarged.
 

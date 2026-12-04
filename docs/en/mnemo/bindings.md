@@ -53,12 +53,12 @@ You need access to Studio (`http://<server>:9000/fp/studio`) with an account tha
 
 ## The Binding column
 
-In the **Properties** panel, to the right of the property value, is the **Binding** column. The chain-link button opens the binding window for the property. After **OK** the cell shows a description of the binding instead of the button:
+In the **Properties** panel, to the right of the property value, is the **Binding** column. The chain-link button opens the "New link - <property>" window. After **OK** the cell shows a description of the binding instead of the button:
 
 - `Type: TAG` and the field path: `/<folder>/<object> :<field>`. In the example it is `/anim_demo/tank_1 :name`;
 - `Type: SCRIPT` and a line per script variable.
 
-Clicking the description opens the binding for editing. The ⊖ icon in the corner of the cell deletes the binding after confirmation **yes**.
+Clicking the description opens the binding for editing. The ⊖ icon in the corner of the cell deletes the binding after the confirmation "Delete binding?" → **yes**.
 
 ![The text property bound to the name field](images/bind_03_cell.png)
 
@@ -153,7 +153,7 @@ In the example the mode label: `text` is bound to `tank_1.flags`, "mask", 3, and
 
 ## Value map
 
-A map turns a number into a property value, for example into a color or a text. It is set on the **Value map/Shimmer** tab in the **Value map** section: each row is a threshold (an integer) and a property value. The value field is the same as in the properties panel: for a color the color selection window opens, for a text it is an input field.
+A map turns a number into a property value, for example into a color or a text. It is set on the **Value map/Shimmer** tab in the **Value map** section: each row is a threshold (an integer) and a property value. The value field is the same as in the properties panel: for a color the "Color select" window opens, for a text it is an input field.
 
 The bottom row without a threshold is a blank: enter a threshold and the row is added to the map, and a new blank appears below.
 

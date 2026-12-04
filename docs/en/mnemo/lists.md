@@ -52,7 +52,7 @@ The element name is shown in the palette icon tooltip, the type in the root of t
 
 In all four elements the value is stored in the `value` property of the **value** group. To get the operator's choice into a tag, bind `value` to a tag field (see [Buttons and value input, section "Linking an element to a tag"](controls.md#linking-an-element-to-a-tag)). The binding works both ways: the element shows the current field value. While the field has no value, the dropdown list and the magnifier fields are grey in Runtime.
 
-The **appearance**, **geometry**, **misc** and **events** groups are the same as for the other screen elements (see [Graphic elements, section "Common properties"](graphics.md#common-properties)).
+The **appearance**, **geometry**, **misc** and **events** groups are the same as for the other screen elements (see [Graphic elements, section "Common properties"](graphics.md#common-properties)); like the input elements (see [Buttons and value input, section "Common properties"](controls.md#common-properties)), **misc** also has `enabled`: `false` makes the element unavailable to the operator.
 
 ## Dropdown list
 

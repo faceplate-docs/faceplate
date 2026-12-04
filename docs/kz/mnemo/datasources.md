@@ -73,7 +73,7 @@
 
 1. Дереккөзді қосып, оған атау беріңіз: **misc** тобы, `name` қасиеті. Элементтер мен скрипттер дереккөзді осы атаумен табады. Мысалда — `tanks`, `level_30m`, `states`.
 2. **value** тобының қасиеттерін баптаңыз — әр дереккөздің өз қасиеттері бар, олар төменде сипатталған.
-3. Дереккөзді оқитын элементті қосып, оның `datasource` қасиетінде дереккөзді таңдаңыз. Дереккөз сызбада осы элементтен бұрын орналасуы керек.
+3. Дереккөзді оқитын элементті қосып, оның `datasource` қасиетінде дереккөзді таңдаңыз.
 4. Сызбаны сақтап, жазбаларды Runtime ортасында тексеріңіз: редакторда кестелер мен диаграммалар үлгі көрсетеді.
 
 Дереккөздің сызбадағы орны мен өлшемі ештеңеге әсер етпейді: Runtime ортасында ол көрінбейді. Дереккөздерді сызбаның бір бұрышына орналастырған ыңғайлы.
@@ -113,9 +113,9 @@ schema:
 
 data:
 [
-  {"code": 0, "state": "тоқтаған", "note": "Сорғы өшірулі"},
-  {"code": 1, "state": "жұмыс істеп тұр", "note": "Сорғы жұмыс істеп тұр"},
-  {"code": 2, "state": "апат", "note": "Сорғы апаты"}
+  {"code": 0, "state": "stopped", "note": "Pump is off"},
+  {"code": 1, "state": "running", "note": "Pump is running"},
+  {"code": 2, "state": "fault", "note": "Pump fault"}
 ]
 ```
 
@@ -192,12 +192,12 @@ function(VARS,element,context){
 }
 ```
 
-Скрипттер сызба ашылғанда орындалады, сондықтан кесте ашылғанға дейінгі 30 минутты көрсетеді. `from` немесе `to` байланыстырудан да, оқиға скриптінен де өзгерген сайын дереккөз мұрағатты қайта оқиды. Мысалы, `context.find_by_name("level_30m").set({from: Date.now() - 3600000, to: Date.now()})` скрипті бар «Соңғы сағат» батырмасынан.
+Скрипттер сызба ашылғанда орындалады, сондықтан кесте ашылғанға дейінгі 30 минутты көрсетеді. `from` немесе `to` байланыстырудан да, оқиға скриптінен де өзгерген сайын дереккөз мұрағатты қайта оқиды. Мысалы, `context.find_by_name("level_30m").set({from: Date.now() - 3600000, to: Date.now()})` скрипті бар «Last hour» батырмасынан.
 
 Кесте миллисекунд санын емес, уақытты көрсетуі үшін `ts` мәнін кесте бағанындағы функциямен түрлендіріңіз. Мысалда:
 
 ```
-header:  ["Уақыт", "Деңгей, %"]
+header:  ["Time", "Level, %"]
 columns: [{fields: ["ts"], handler: ({ts}) => new Date(ts).toLocaleTimeString()}, "level"]
 ```
 
@@ -227,7 +227,7 @@ columns: [{fields: ["ts"], handler: ({ts}) => new Date(ts).toLocaleTimeString()}
 function(VARS,element,context){
   const rows = Object.values(VARS.tanks.data());
   const avg = rows.reduce((sum, r) => sum + Number(r.level), 0) / rows.length;
-  return "Резервуарлар саны: " + rows.length + ", орташа деңгей: " + avg.toFixed(1) + " %";
+  return "Tanks: " + rows.length + ", average level: " + avg.toFixed(1) + " %";
 }
 ```
 
@@ -241,11 +241,11 @@ function(VARS,element,context){
 
 ```javascript
 function(VARS,element,context){
-   context.find_by_name("updated").set({text: "Жаңартылды: " + new Date().toLocaleTimeString()});
+   context.find_by_name("updated").set({text: "Updated: " + new Date().toLocaleTimeString()});
 }
 ```
 
-`tank_2.level` өрісіне жазғаннан кейін «Жаңартылды» жолындағы уақыт кесте жолымен бірге өзгерді.
+`tank_2.level` өрісіне жазғаннан кейін «Updated» жолындағы уақыт кесте жолымен бірге өзгерді.
 
 # Қорытынды
 
@@ -261,6 +261,6 @@ function(VARS,element,context){
 
 1. **Есептер** палитрасынан дереккөз қосып, `name` мәнін беріңіз.
 2. **value** тобын баптаңыз: Local Datasource үшін жазбалар мен `schema`, Table Datasource үшін түрі, шарты, `schema` және жазылым, Time-series datasource үшін мұрағаттар мен кезең.
-3. Дереккөзден кейін элемент қосып, `datasource` қасиетінде немесе скрипттің **variabledatasource** бөлімінде дереккөзді таңдаңыз.
+3. Элемент қосып, `datasource` қасиетінде немесе скрипттің **variabledatasource** бөлімінде дереккөзді таңдаңыз.
 4. Деректер жаңарғанда орындалатын әрекеттер үшін дереккөздің `change` оқиғасына скрипт тағайындаңыз.
 5. Сызбаны сақтап, жазбаларды Runtime ортасында тексеріңіз.

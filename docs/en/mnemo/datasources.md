@@ -73,7 +73,7 @@ A source is added from the **Reports** palette like any element. Workflow:
 
 1. Add the source and give it a name: group **misc**, property `name`. Elements and scripts find the source by this name. In the example `tanks`, `level_30m`, `states`.
 2. Configure the properties of the **value** group — each source has its own, they are described below.
-3. Add the element that reads the source and select the source in its `datasource` property. The source must be on the screen before this element.
+3. Add the element that reads the source and select the source in its `datasource` property.
 4. Save the screen and check the records in Runtime: in the editor tables and charts show a sample.
 
 The position and size of a source on the screen do not matter: it is invisible in Runtime. It is convenient to put the sources in a corner of the screen.
@@ -261,6 +261,6 @@ Workflow:
 
 1. Add a source from the **Reports** palette and set `name`.
 2. Configure the **value** group: records and `schema` for Local Datasource; type, condition, `schema` and subscription for Table Datasource; archives and period for Time-series datasource.
-3. Add the element after the source and select the source in `datasource` or in the **variabledatasource** section of a script.
+3. Add the element and select the source in `datasource` or in the **variabledatasource** section of a script.
 4. For actions on data update, assign a script to the source's `change` event.
 5. Save the screen and check the records in Runtime.

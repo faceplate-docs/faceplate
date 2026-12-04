@@ -73,7 +73,7 @@
 
 1. Добавьте источник и задайте ему имя: группа **misc**, свойство `name`. По этому имени источник находят элементы и скрипты. В примере `tanks`, `level_30m`, `states`.
 2. Настройте свойства группы **value** — у каждого источника свои, они описаны ниже.
-3. Добавьте элемент, который читает источник, и выберите источник в его свойстве `datasource`. Источник должен стоять на схеме раньше этого элемента.
+3. Добавьте элемент, который читает источник, и выберите источник в его свойстве `datasource`.
 4. Сохраните схему и проверьте записи в Runtime: в редакторе таблицы и диаграммы показывают образец.
 
 Положение и размер источника на схеме ни на что не влияют: в Runtime его не видно. Удобно сложить источники в угол схемы.
@@ -113,9 +113,9 @@ schema:
 
 data:
 [
-  {"code": 0, "state": "стоп", "note": "Насос выключен"},
-  {"code": 1, "state": "работа", "note": "Насос работает"},
-  {"code": 2, "state": "авария", "note": "Авария насоса"}
+  {"code": 0, "state": "stopped", "note": "Pump is off"},
+  {"code": 1, "state": "running", "note": "Pump is running"},
+  {"code": 2, "state": "fault", "note": "Pump fault"}
 ]
 ```
 
@@ -192,12 +192,12 @@ function(VARS,element,context){
 }
 ```
 
-Скрипты выполняются при открытии схемы, поэтому таблица показывает 30 минут до открытия. Источник перечитывает архив при каждом изменении `from` или `to`: и из привязки, и из скрипта события, например кнопки «За час» с `context.find_by_name("level_30m").set({from: Date.now() - 3600000, to: Date.now()})`.
+Скрипты выполняются при открытии схемы, поэтому таблица показывает 30 минут до открытия. Источник перечитывает архив при каждом изменении `from` или `to`: и из привязки, и из скрипта события, например кнопки «Last hour» с `context.find_by_name("level_30m").set({from: Date.now() - 3600000, to: Date.now()})`.
 
 Чтобы таблица показала время, а не число миллисекунд, преобразуйте `ts` функцией в колонке таблицы. В примере:
 
 ```
-header:  ["Время", "Уровень, %"]
+header:  ["Time", "Level, %"]
 columns: [{fields: ["ts"], handler: ({ts}) => new Date(ts).toLocaleTimeString()}, "level"]
 ```
 
@@ -227,7 +227,7 @@ columns: [{fields: ["ts"], handler: ({ts}) => new Date(ts).toLocaleTimeString()}
 function(VARS,element,context){
   const rows = Object.values(VARS.tanks.data());
   const avg = rows.reduce((sum, r) => sum + Number(r.level), 0) / rows.length;
-  return "Резервуаров: " + rows.length + ", средний уровень: " + avg.toFixed(1) + " %";
+  return "Tanks: " + rows.length + ", average level: " + avg.toFixed(1) + " %";
 }
 ```
 
@@ -241,11 +241,11 @@ function(VARS,element,context){
 
 ```javascript
 function(VARS,element,context){
-   context.find_by_name("updated").set({text: "Обновлено: " + new Date().toLocaleTimeString()});
+   context.find_by_name("updated").set({text: "Updated: " + new Date().toLocaleTimeString()});
 }
 ```
 
-После записи в `tank_2.level` время в строке «Обновлено» сменилось вместе со строкой таблицы.
+После записи в `tank_2.level` время в строке «Updated» сменилось вместе со строкой таблицы.
 
 # Заключение
 
@@ -261,6 +261,6 @@ function(VARS,element,context){
 
 1. Добавьте источник с палитры **Отчеты** и задайте `name`.
 2. Настройте группу **value**: записи и `schema` у Local Datasource, тип, условие, `schema` и подписку у Table Datasource, архивы и период у Time-series datasource.
-3. Добавьте после источника элемент и выберите источник в `datasource` или в разделе **variabledatasource** скрипта.
+3. Добавьте элемент и выберите источник в `datasource` или в разделе **variabledatasource** скрипта.
 4. Для действий при обновлении данных назначьте скрипт на событие `change` источника.
 5. Сохраните схему и проверьте записи в Runtime.

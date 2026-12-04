@@ -46,13 +46,13 @@ On the screen:
 |---|---|---|
 | Two rectangles at the top | — | Show `count` and `setpoint` (`text` binding) |
 | "+1" button | `click` | Script: increase `count` by 1 |
-| "Reset" button | `click` | Assignment: `count` := 0, `setpoint` := 50 |
+| "Defaults" button | `click` | Assignment: `count` := 0, `setpoint` := 50 |
 | "Pump" rectangle, `name` = `lamp` | — | — |
 | "Check" button | `click` | Script: paint "Pump" green |
 | "Hover" rectangle | `mouseenter`, `mouseleave` | Script: orange border while hovered, normal border when the pointer leaves |
 | Bottom right rectangle | `init` | Script: show the time the screen was opened |
 
-![The example in Runtime after "Reset", three "+1" and "Check"; the pointer is over "Hover"](images/events_05_runtime.png)
+![The example in Runtime after "Defaults", three "+1" and "Check"; the pointer is over "Hover"](images/events_05_runtime.png)
 
 You need access to Studio (`http://<server>:9000/fp/studio`) under an account allowed to change the project. The result is checked in Runtime (`http://<server>:9000/fp/runtime`).
 
@@ -67,7 +67,7 @@ An empty **Reaction** cell is a button that opens the "Event - <name>" window. A
 - `Type: SCRIPT:` and a line per script variable: `/<folder>/<object> :<field>`;
 - for an assignment, a line per assignment: `/<folder>/<object>-><field> := <value>`.
 
-In the example the "+1" button cell shows `/evt_demo/pump_1 :count`, the "Reset" button cell `/evt_demo/pump_1->count := 0` and `/evt_demo/pump_1->setpoint := 50`.
+In the example the "+1" button cell shows `/evt_demo/pump_1 :count`, the "Defaults" button cell `/evt_demo/pump_1->count := 0` and `/evt_demo/pump_1->setpoint := 50`.
 
 Clicking the description opens the reaction for editing. The ⊖ icon in the cell corner deletes the reaction after confirmation → **yes**.
 
@@ -77,7 +77,7 @@ Reactions work in Runtime only: in the editor a click selects the element. React
 
 ## Events
 
-The list of events is the same for all elements. Input elements — input fields, the checkbox, the slider, the lists, object selection and catalog selection — also have the `input` event.
+The list of events is the same for all elements. Input elements — input fields, the checkbox, the slider, the lists, date selection, object selection and catalog selection — also have the `input` event, and data sources have the `change` event (see [Data sources on a screen, section "The change event"](datasources.md#the-change-event)).
 
 | Event | When it fires |
 |---|---|
@@ -119,11 +119,11 @@ An assignment is a table of "**Variable** := **Value**" rows. Each row writes on
 
 The constant is entered the way the field needs: a number in a numeric box, `true`/`false` from a list, a string as text. Once a row is filled in, an empty row appears below it for the next assignment. The bin deletes a row. On the event the rows run in order from top to bottom.
 
-In the example the "Reset" button writes two fields of `pump_1` on `click`: `count` := 0, `setpoint` := 50.
+In the example the "Defaults" button writes two fields of `pump_1` on `click`: `count` := 0, `setpoint` := 50.
 
-![An assignment of two fields on the "Reset" button](images/events_02_assign.png)
+![An assignment of two fields on the "Defaults" button](images/events_02_assign.png)
 
-An assignment suits "Start", "Stop", "Reset", "Set setpoint 50" buttons: the values are known in advance. The "Start" and "Stop" buttons example is in the [Button](controls.md#button) section of Buttons and value input. If the value has to be calculated, use a script.
+An assignment suits "Start", "Stop", "Defaults", "Set setpoint 50" buttons: the values are known in advance. The "Start" and "Stop" buttons example is in the [Button](controls.md#button) section of Buttons and value input. If the value has to be calculated, use a script.
 
 ## Event script
 
@@ -197,7 +197,7 @@ function(VARS,element,context){
 | Without programming | Tag, masking, value map, shimmer | Assignment |
 | Script | Returns the property value with `return` | Performs actions, returns nothing |
 
-For the operator to change what a binding shows, the event writes the tag field and the binding brings the new value onto the screen. This is how "+1" and "Reset" work in the example.
+For the operator to change what a binding shows, the event writes the tag field and the binding brings the new value onto the screen. This is how "+1" and "Defaults" work in the example.
 
 # Conclusion
 

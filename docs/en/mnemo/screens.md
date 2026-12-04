@@ -92,7 +92,7 @@ Everything the operator uses to move between screens is in the Runtime top bar:
 | 5 | — | The path of the current screen |
 | 6 | **Favorites** | The Favorites window: screens the integrator marked with the folder field **Favorite**. The list is the same for everyone; the operator opens screens from it but does not change it |
 
-In the History and Favorites windows a screen is shown as a button with the folder icon and alias. A click on the button opens the screen in the work area, the cross closes the window.
+In the History and Favorites windows a screen is shown as a button with the folder icon and alias. A click on the button opens the screen in the work area and closes the window; the cross closes the window without going anywhere.
 
 ![The Favorites window](images/screens_06_favorites.png)
 
@@ -173,7 +173,7 @@ Runtime keeps the screens opened during the session in memory. This defines what
 | Properties changed by event scripts (`element.set`) | As the script left them |
 | The `init` event | Does not run again |
 
-An example from [Scripts and events](events.md#what-a-script-can-use): on the `evt_demo` screen the "Check" button paints the "Pump" rectangle green with a script. The operator clicks it, goes to another screen and comes back — the rectangle is green. Values from bindings are current: in a check on the `anim_demo` screen the level changed while the operator was away was shown new.
+An example from [Scripts and events](events.md#what-a-script-can-use): on the `evt_demo` screen the "Check" button paints the "Pump" rectangle green with a script. The operator clicks it, goes to another screen and comes back — the rectangle is green. Values from bindings are current: if the level on the `anim_demo` screen changed while the operator was on another screen, it is shown new on return.
 
 So set everything that must match the data with a binding: it always shows the current value. Use event scripts to change what relates to the operator's actions on this screen.
 

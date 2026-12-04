@@ -36,7 +36,7 @@ Input elements turn a screen from a picture into a control panel: in Runtime the
 
 This document describes the input elements, their properties and their behaviour in Runtime. Working in the editor (adding, selecting, properties, saving) is covered in [Screen editor](editor.md); shapes and labels are covered in [Graphic elements](graphics.md).
 
-The running example is the `screen` of the `controls_demo` folder: a pump control panel. The data is in the object `ctrl_1` of a custom primitive `demo_ctrl` with the fields `run` (bool), `setpoint` (float), `note` (string) and `service_dt` (string). The screen has the **Start** and **Stop** buttons, the "Running" checkbox, a slider and a setpoint field, a comment field and a service date field.
+The running example is the `screen` of the `controls_demo` folder: a pump control panel. The data is in the object `ctrl_1` of a custom primitive `demo_ctrl` with the fields `run` (bool), `setpoint` (float), `note` (string) and `service_dt` (string). The screen has the caption "Pump P-1", the **Start** and **Stop** buttons, the "Running" checkbox, a slider and the "Setpoint, %" setpoint field, the "Note" comment field and the "Service date" field.
 
 ![The example in the editor: the setpoint field is selected](images/controls_01_editor.png)
 
@@ -63,7 +63,7 @@ Elements are added by dragging an icon from a palette onto the canvas. The eleme
 The checkbox, slider, input fields and date fields keep their value in the `value` property of the **value** group. To make an element show a tag field and write the operator's input into it:
 
 1. Select the element, open the **value** group and click the button in the **Binding** column of the `value` row.
-2. In the binding window, on the **Source** tab, keep the **tag** mode.
+2. In the "New link" window, on the **Source** tab, keep the **tag** mode.
 3. Click the magnifier, pick the object (`ctrl_1` in the example) and click **OK**. Pick the field in the list on the right.
 4. Click **OK**. The **Binding** column shows `Type: TAG` and the field path.
 
@@ -150,8 +150,8 @@ Other properties of the **value** group:
 
 | Property | Purpose |
 |---|---|
-| `digits` | Number of decimal places shown. The entered value is written without rounding |
-| `length` | How many characters the number takes when shown |
+| `digits` | Maximum number of decimal places shown: the value is rounded, trailing zeros are not added. The entered value is written without rounding |
+| `length` | How many digits to show: the integer part is shown in full, the fraction is cut so that there are no more than `length` digits in total. The point and the sign are not counted. Does not affect input |
 | `split` | `true` — digit groups are separated by a space |
 | `min`, `max` | Allowed range. A value outside it is not written, the operator sees a message naming the limit |
 | `confirmation` | `true` — the operator confirms the change before it is written (see [Text input field](#text-input-field)) |
@@ -169,12 +169,10 @@ The `InOutText` field does the same for strings. `type` is empty, `direct` or `k
 | Property | Purpose |
 |---|---|
 | `length` | Maximum text length. Longer text is not written, the operator sees a message with the limit |
-| `textarea` | `true` — multi-line field |
+| `textarea` | `true` — multi-line field: Shift + Enter starts a new line, Enter writes the value |
 | `confirmation` | `true` — before writing, a window asks to confirm the change from the old to the new value, with **yes** and **no**. **no** returns the previous value |
 
 In the example the comment field has `type` = `keyboard`, `length` = 40, `confirmation` = `true`, and `value` is bound to `ctrl_1.note`.
-
-![Confirming the change](images/controls_07_confirm.png)
 
 While the tag field has no value, input and date fields are shown grey in Runtime.
 
@@ -182,7 +180,7 @@ While the tag field has no value, input and date fields are shown grey in Runtim
 
 Used on panels without a physical keyboard. It is turned on by `type` = `keyboard` on a number or text field. In Runtime hover over the field: a keyboard button appears on the right. The keyboard window takes its title from the `name` property.
 
-The text field gets a full keyboard with the **ru**, **kz**, **en** layouts. **Accept** writes the value, **Cancel** closes the window without writing.
+The text field gets a full keyboard with the **ru**, **kz**, **en** layouts; it opens in the **ru** layout. The write and cancel buttons are captioned in the layout language: **Сохранить** and **Отменить** (ru), **Сақтау** and **Болдырмау** (kz), **Accept** and **Cancel** (en). The write button writes the value, the cancel button closes the window without writing.
 
 ![Text field keyboard](images/controls_05_keyboard.png)
 

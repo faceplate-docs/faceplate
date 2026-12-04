@@ -75,7 +75,7 @@ Steps:
 
 1. Add a **Time-series datasource**, set the name in **misc** → `name`, in **value** → `data` pick the archive and set the alias (see [Data sources on a screen](datasources.md#time-series-datasource-history-from-archives)). Leave `from` and `to` empty: the scripts fill them. In the example — `level_hist`, archive `tank_1_level`, alias `level`.
 2. Add two **Date - Time** fields. In the **value** group → `name` set the names of the start and end fields. In the example — `from_dt` and `to_dt`.
-3. Add a **Grid** after the source and pick the source in **value** → `datasource`. Set the headers (`header`) and columns (`columns`) as for any history table: the record time is the `ts` field, the value is the archive alias. In the example:
+3. Add a **Grid** and pick the source in **value** → `datasource`. Set the headers (`header`) and columns (`columns`) as for any history table: the record time is the `ts` field, the value is the archive alias. In the example:
 
     ```
     ["Time", "Level, %"]

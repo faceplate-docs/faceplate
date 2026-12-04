@@ -144,7 +144,7 @@ docs/
 │   │   ├── forecasting_models.md
 │   │   └── project_export.md
 │   ├── mnemo/
-│   │   ├── images/  (100 files)
+│   │   ├── images/  (99 files)
 │   │   ├── alarms_trends.md
 │   │   ├── bindings.md
 │   │   ├── controls.md
@@ -313,7 +313,7 @@ docs/
 │   │   ├── forecasting_models.md
 │   │   └── project_export.md
 │   ├── mnemo/
-│   │   ├── images/  (100 files)
+│   │   ├── images/  (99 files)
 │   │   ├── alarms_trends.md
 │   │   ├── bindings.md
 │   │   ├── controls.md

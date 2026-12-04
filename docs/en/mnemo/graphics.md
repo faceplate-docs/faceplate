@@ -35,7 +35,7 @@ Graphic elements are the shapes that make up the picture of a process plant: ves
 
 This document describes each element of the palette: what it is for, what properties it has and how to draw it. Working in the editor itself — adding, selecting, moving, aligning, grouping, saving — is covered in ["Screen editor"](editor.md). Binding properties to project data and animation are covered in [Bindings and animation](bindings.md).
 
-The running example is the screen `view3` of the folder `mnemo_demo`: the tank `Т-1` (a rectangle), the pump picture (an image), under it a status lamp (an ellipse) and the label "Н-1" (a rectangle with no background and no border), a pipeline from the tank to the pump with a flow-direction arrow, and a branch going up from the pump.
+The running example is the screen `view3` of the folder `mnemo_demo`, named `Transfer`: the tank `T-1` (a rectangle), the pump picture (an image), under it a status lamp (an ellipse) and the label "P-1" (a rectangle with no background and no border), a pipeline from the tank to the pump with a flow-direction arrow, and a branch going up from the pump.
 
 ![Example: tank, pump and pipeline](images/graphics_01_editor.png)
 
@@ -67,6 +67,7 @@ Every graphic element has these groups:
 | **geometry** | `left`, `top` | Position of the top-left corner in pixels from the top-left corner of the screen |
 | | `width`, `height` | Width and height in pixels |
 | **misc** | `z_index` | Stacking order: an element with a greater value is drawn over elements with smaller values |
+| | `name` | Element name. A script finds the element on the screen by it (see [Scripts and events, section "What a script can use"](events.md#what-a-script-can-use)) |
 | | `title` | Tooltip: appears in Runtime when the operator hovers the mouse over the element |
 | | `cursor` | Mouse pointer shape over the element in Runtime: `inherit`, `default`, `crosshair`, `pointer`, `text`, `help` |
 
@@ -78,7 +79,7 @@ Color properties (`background_color`, `border_color`, `text_color`, `line1_color
 
 ## Rectangle
 
-The most versatile element: a shape with a background, a border and text inside. In the example it is the tank `Т-1` with rounded corners, a gradient fill and a caption at the top, and also the label "Н-1" under the pump picture.
+The most versatile element: a shape with a background, a border and text inside. In the example it is the tank `T-1` with rounded corners, a gradient fill and a caption at the top, and also the label "P-1" under the pump picture.
 
 ![Rectangle: the text group](images/graphics_02_rect.png)
 
@@ -91,7 +92,7 @@ The most versatile element: a shape with a background, a border and text inside.
 | | `transparent` | `true` — transparent background, only the border and text are visible |
 | **border** | `border_width` | Border width in pixels, 0 — no border |
 | | `border_color` | Border color |
-| | `border_style` | Border line style: `solid`, `dashed`, `dotted`, `double`, etc. |
+| | `border_style` | Border line style: `solid`, `dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, `outset`, `hidden` |
 | | `border_radius` | Corner radius in pixels |
 | **text** | `text` | Text inside the rectangle. Enter starts a new line |
 | | `text_color` | Text color |
@@ -103,7 +104,7 @@ The most versatile element: a shape with a background, a border and text inside.
 | | `font_size` | Font size in pixels |
 | | `bold`, `italic` | Bold, italic |
 
-**Label.** To get text without a shape, set the rectangle's `transparent` to `true` and `border_width` to 0. This is how the label "Н-1" under the pump picture is made in the example.
+**Label.** To get text without a shape, set the rectangle's `transparent` to `true` and `border_width` to 0. This is how the label "P-1" under the pump picture is made in the example.
 
 ## Image
 
@@ -155,7 +156,7 @@ Line appearance is in the **line_settings** group:
 
 A polyline whose ends are attached to the edges of other elements. When an element is moved or resized, the line end follows it.
 
-1. Place the elements to be connected — in the example, the tank `Т-1` and the pump.
+1. Place the elements to be connected — in the example, the tank `T-1` and the pump.
 2. Drag **Connector polyline** onto the canvas.
 3. Drag the start handle onto the first element: the handle snaps to the nearest side of the element.
 4. Drag the end handle onto the second element in the same way.
@@ -196,7 +197,7 @@ An ellipse inscribed in the `width` × `height` frame; with equal sides, a circl
 
 ## Group
 
-A group joins several elements into one. Creating and ungrouping a group is described in ["Screen editor", section "Grouping"](editor.md#grouping). In the example the lamp and the label "Н-1" are grouped.
+A group joins several elements into one. Creating and ungrouping a group is described in ["Screen editor", section "Grouping"](editor.md#grouping). In the example the lamp and the label "P-1" are grouped.
 
 The group's own properties:
 

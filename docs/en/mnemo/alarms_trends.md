@@ -51,8 +51,8 @@ The running example is the `screen` of the `alm_demo` folder. The folder contain
 
 | Template | Condition | Type | Text |
 |---|---|---|---|
-| `level_high` | `level` > 80 | `alarm` | T-1 level above 80 % |
-| `level_low` | `level` < 20 | `warning` | T-1 level below 20 % |
+| `level_high` | `level` > 80 | `alarm` | Tank T-1 level above 80 % |
+| `level_low` | `level` < 20 | `warning` | Tank T-1 level below 20 % |
 | `pump_fault` | `fault` ≠ 0 | `error` | Pump P-1 fault |
 
 In the example the level rose above 80 %, fell below 20 %, then the pump fault came on. The trend shows the level over the last 15 minutes, the list shows three messages, the indicator shows 3 on a black background: there is an unacknowledged `error` fault.
@@ -149,9 +149,9 @@ Above the table there are three buttons:
 
 After acknowledgement a row stays or leaves depending on `acknowledge` and `active`. In the example (`true` / `true`) the acknowledged alarm `level_high` is already cleared, so it leaves the list, while the acknowledged fault `pump_fault` stays while it is active.
 
-A double click on a row opens the message card: text, time on and time off, duration, acknowledgement, point, fact and categories. Below are the **Add** (comment) and **Export** buttons and the **Email** row. Working with the card is described in [Messages and alarms in Faceplate, section "Operator actions"](../alarms/alarm/alarm.md#3-operator-actions).
+A double click on a row opens the "Alarm" window: time on and time off, duration, acknowledgment time and operator, point, fact, comment and text. **Add a comment** adds a comment to the message, and the PDF icon at the top left sends the card to print. Working with the card is described in [Messages and alarms in Faceplate, section "Operator actions"](../alarms/alarm/alarm.md#3-operator-actions).
 
-**Email** forwards the message by mail. The drop-down list contains users with the `operators` role; the mail goes to the address in the **Email** field of their account (Studio → **User rights** → **Users**). Select one or more recipients and click **Send**; after sending, a "Message sent" notification appears. The mail contains the message text, type, point, time on, fact and categories. Sending requires the SMTP parameters to be filled in and the email notifications switch to be on in Studio → **Alarm** → **Settings** → general settings (see [Messages and alarms in Faceplate, section "Email notifications"](../alarms/alarm/alarm.md#7-email-notifications)). In the example the `level_high` message was sent to the `mail_test` user and received.
+The row above the table forwards the message by mail. The "Select email..." list contains the project users; the mail goes to the address in the **Email** field of their account (Studio → **User rights** → **Users**). Select one or more recipients and click **Send**. Sending requires the SMTP parameters to be filled in and the email notifications switch to be on in Studio → **Alarm** → **Settings** → general settings (see [Messages and alarms in Faceplate, section "Email notifications"](../alarms/alarm/alarm.md#7-email-notifications)).
 
 ![Message card of level_high](images/alarms_07_card.png)
 
@@ -196,7 +196,7 @@ What the trend draws is set by the `archives` property in the **value** group. I
 
 The gear opens the series window:
 
-![Series window "Level T-1"](images/alarms_06_series.png)
+![Series window "Tank T-1 level"](images/alarms_06_series.png)
 
 | Field | Purpose |
 |---|---|
@@ -213,13 +213,13 @@ Click **save** in the series window, then save the screen.
 
 Below the chart in Runtime there is the series description table: visibility check box, color, thickness, name, source type (**Детали**), current value and archive. Clearing the check box hides the line.
 
-In the example there is one group "Group" and one series "Level T-1" on the archive `/alm_demo/tank_1_level`, axis `y`, blue, everything else by default.
+In the example there is one group "Group" and one series "Tank T-1 level" on the archive `/alm_demo/tank_1_level`, axis `y`, blue, everything else by default.
 
 ## Trend: series from a script or formula
 
 Besides an archive, a series can show a value calculated from several archives: a sum of flows, a temperature difference, a conversion to other units. The series window has the **Scripts** and **Formula** tabs for this.
 
-Both tabs start with the **variablearchive** variable list: each row holds a variable name and an archive selected with the magnifier. A new row appears after the last one is filled in.
+Both tabs start with the **variable** / **archive** variable table: each row holds a variable name and an archive selected with the magnifier. A new row appears after the last one is filled in.
 
 The **Scripts** tab holds a JavaScript function. It receives variable values in `VARS` and returns a number or `null`:
 
@@ -239,7 +239,7 @@ The **Formula** tab holds a spreadsheet-style expression: variable names, arithm
 ROUND(<variable> / 10, 0) * 10
 ```
 
-In the description table such a series shows the script type or the formula text in **Детали** and the variable names in **Archive**. Checked on a level archive with the value 65.46: the script `VARS.lv * 2` gave 130.91, the formula `ROUND(lv / 10, 0) * 10` gave 70.
+In the description table such a series shows the script type or the formula text in **Детали** and the variable names in **Archive**.
 
 ## Trend: time window, scales and refresh
 
