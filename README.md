@@ -123,6 +123,9 @@ docs/
 │   ├── general/
 │   │   ├── docker/
 │   │   │   └── deploy as docker.md
+│   │   ├── interfaces/
+│   │   │   ├── images/  (4 files)
+│   │   │   └── interfaces.md
 │   │   └── project_structure/
 │   │       ├── images/  (9 files)
 │   │       └── FACEPLATE-start.md
@@ -292,6 +295,9 @@ docs/
 │   ├── general/
 │   │   ├── docker/
 │   │   │   └── deploy as docker.md
+│   │   ├── interfaces/
+│   │   │   ├── images/  (4 files)
+│   │   │   └── interfaces.md
 │   │   └── project_structure/
 │   │       ├── images/  (9 files)
 │   │       └── FACEPLATE-start.md
@@ -391,6 +397,7 @@ favicon and brand stylesheet), `tools/` (site build and link checker),
 ## Contents (English)
 
 ### General
+- [FACEPLATE interfaces](docs/en/general/interfaces/interfaces.md)
 - [General information, launch and licensing](docs/en/readme.md)
 - [First steps in FACEPLATE Studio: project structure](docs/en/general/project_structure/FACEPLATE-start.md)
 - [Deploying FACEPLATE in a Docker container](<docs/en/general/docker/deploy as docker.md>)

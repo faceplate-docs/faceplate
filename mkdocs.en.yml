@@ -15,6 +15,7 @@ plugins:
 
 nav:
   - General:
+      - FACEPLATE interfaces: general/interfaces/interfaces.md
       - General information, launch and licensing: readme.md
       - First steps in FACEPLATE Studio: general/project_structure/FACEPLATE-start.md
       - Deploying in a Docker container: general/docker/deploy as docker.md

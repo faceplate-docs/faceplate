@@ -25,16 +25,16 @@ mkdir -p site
 for lang in en ru; do
   echo "==> Building ${lang}"
   mkdocs build "${STRICT[@]}" -f "mkdocs.${lang}.yml"
-  # The entry page of each language is readme.md (lower-case), which MkDocs
-  # does not treat as the directory index. Add an index that forwards to it.
+  # The entry page of each language is general/interfaces/interfaces.md.
+  # Add an index that forwards to it.
   if [[ ! -f "site/${lang}/index.html" ]]; then
     cat > "site/${lang}/index.html" <<HTML
 <!DOCTYPE html>
 <html lang="${lang}"><head><meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=readme/">
-<link rel="canonical" href="readme/">
+<meta http-equiv="refresh" content="0; url=general/interfaces/interfaces/">
+<link rel="canonical" href="general/interfaces/interfaces/">
 <title>FACEPLATE Documentation</title></head>
-<body><a href="readme/">FACEPLATE Documentation</a></body></html>
+<body><a href="general/interfaces/interfaces/">FACEPLATE Documentation</a></body></html>
 HTML
   fi
 done
