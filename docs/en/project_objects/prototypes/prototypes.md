@@ -29,7 +29,7 @@ A document for integration engineers who build projects in Studio.
 | Synchronization (Sync) | Transfer of the current state of a prototype to its instances in the selected modes |
 | Nested prototype | A prototype whose instance lies in the content of another prototype |
 | Prototype group | The folder of a prototype in the type selection dialog (`prototypes / <group>`) |
-| General View | The Studio section with the tree of project objects (see [Project structure](../../general/project_structure/FACEPLATE-start.md)) |
+| General View | The Studio section with the tree of project objects (see [«General View: project folders and objects»](../../general/general_view/general_view.md)) |
 | Run-time field | A field with the **Run-time** flag. Shown on the **Runtime** tab of the instance form |
 | Storage `disc` / `ramdisc` / `ram` | Where the field value is stored: on disk; in memory with a copy on disk; in memory only |
 | Index `simple` / `3gram` / `datetime` | A search index of the field: by exact value; by substring; by date and time |
@@ -135,7 +135,7 @@ The **Runtime** tab of the instance form shows only the fields with the **Run-ti
 
 ![Runtime tab of an instance](images/instance_runtime.png)
 
-**Run-time field values of the prototype itself.** Open the prototype with **Edit** and click **Show fields**. The "Pump default field values" window lists the Run-time fields of the prototype. The window opens only for a saved prototype.
+**Run-time field values of the prototype itself.** Open the prototype with **Edit** and click **Show fields**. The "Pump default field values" window lists the Run-time fields of the prototype and the system field `disabled`. The window opens only for a saved prototype; otherwise the message "Prototype not found" appears.
 
 ![Run-time field values of the prototype](images/own_fields.png)
 
@@ -149,10 +149,10 @@ Click **Behaviour**. An Erlang code editor opens with a template of three functi
 | Function | Called when |
 |---|---|
 | `on_create/1` | A new instance of the prototype is created |
-| `on_edit/1` | The own fields of an instance are edited |
+| `on_edit/1` | The fields of the instance itself are edited, including by synchronization in `update` mode |
 | `on_delete/1` | An instance is deleted |
 
-Each function receives the instance object and must return `ok`. If a function throws, the whole transaction is rolled back. Log non-critical errors with the `?LOGWARNING` and `?LOGERROR` macros.
+Each function receives the instance object and must return `ok`. If a function throws, the creation, editing or deletion of the instance is not performed. Log non-critical errors with the `?LOGWARNING` and `?LOGERROR` macros.
 
 Check the code with **Compile** and save.
 
@@ -169,11 +169,13 @@ Check the code with **Compile** and save.
 
    ![Instance form](images/instance_form.png)
 
-`P_201` appears in the tree with the prototype icon and `Pump` in the **Type** column. It contains a copy of the content.
+`P_201` appears in the tree with the prototype icon and `Pump` in the **Type** column. It contains a copy of the content without screens: the prototype screens stay in the prototype.
 
 ![Instance in the project tree](images/instance_tree.png)
 
-The instance form shows its prototype above the tabs: `Pump/content`.
+The form of a saved instance shows its prototype on the **settings** tab: `Pump/content`.
+
+An instance can also have its own screens that other instances do not have. Double-click the instance in the General View and click **Screen**: a window opens with the same places for screens as a folder has. The `screen` of the instance appears in the Runtime screen list.
 
 ## Synchronizing a prototype with its instances
 
@@ -194,6 +196,12 @@ Modes can be combined. For `update`, `delete` and `recursive` the system asks fo
 
 > [!WARNING]
 > `update` also overwrites the fields of the instance root. In the example, after `update` the instance `P_201` lost its title `Pump P-201` because the title of the `Pump` content root is empty. After `update`, check the titles and own fields of the instances.
+>
+> `update` treats the instance screens as follows:
+>
+> - the screens of the instance itself, at its root, are not changed;
+> - the screens of the folders that came from the prototype become the same as in the prototype: those changed in the instance are replaced, and those the prototype does not have are deleted;
+> - the screens of the folders added to the instance manually are not changed.
 
 Example from the project:
 
@@ -223,13 +231,13 @@ The station instance `ST_1` receives a copy of `P1`. The direct instances of `Pu
 > [!NOTE]
 > `recursive` transfers new objects (`create`) to the second level, but not field changes (`update`). To update fields in the instances of an outer prototype, run **Sync** with `update` on `Station` after synchronizing `Pump`.
 
-![Project tree after synchronization](images/tree_recursive.png)
+![Project tree after synchronization with recursive](images/tree_recursive.png)
 
 ## Exporting and importing a prototype
 
 **Export.** Select a prototype and click **Export**. The browser saves the file `prototype.prt`. The button is inactive while no prototype is selected.
 
-**Import.** Click **Import**, switch on the required modes, select a `.prt` file and save. On success the message "The prototype was imported successfully" appears.
+**Import.** Click **Import**, switch on the required modes (all are off initially), select a `.prt` file and save. On success the message "The prototype was imported successfully" appears.
 
 | Switch | What it does |
 |---|---|

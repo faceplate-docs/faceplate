@@ -63,6 +63,8 @@ You need access to Studio (`http://<server>:9000/fp/studio`) with an account all
 | 2 | Alarm strip | The latest unacknowledged message of type `error`, `alarm` or `warning`: time, template path, text. The color follows the message type. Clicking the strip (tooltip "Acknowledge alarm") acknowledges the shown message without confirmation, and the strip moves on to the next unacknowledged one. When there are no unacknowledged messages the strip is empty, even if alarms are still active. The strip shows only messages the account can acknowledge: those raised in folders where it has the write right |
 | 3 | Work area | The screen the operator selected. Only this part changes on navigation |
 
+The fourth part of the window is the side menu: it slides out on the left with the **Menu** button, see [Side menu](#side-menu).
+
 If the project has a fixed screen, Runtime shows it between the alarm strip and the work area (see [Fixed screen](../mnemo/screens.md#fixed-screen)).
 
 ## Top bar

@@ -15,9 +15,9 @@ plugins:
 
 nav:
   - General:
+      - What FACEPLATE is: readme.md
       - FACEPLATE interfaces: general/interfaces/interfaces.md
-      - General information, launch and licensing: readme.md
-      - First steps in FACEPLATE Studio: general/project_structure/FACEPLATE-start.md
+      - "General View: project folders and objects": general/general_view/general_view.md
       - Deploying in a Docker container: general/docker/deploy as docker.md
   - Access:
       - Sign-in and sessions: access/login.md
@@ -68,6 +68,7 @@ nav:
       - Status bar and connection: operator/status.md
       - Archive playback: operator/playback.md
   - Project objects:
+      - Project object model: project_objects/object_model/object_model.md
       - Primitives: project_objects/primitives/primitives.md
       - Prototypes: project_objects/prototypes/prototypes.md
       - Catalogs: project_objects/catalogs/catalogs.md
@@ -111,6 +112,8 @@ nav:
       - Resource redundancy: administration/redundancy/redundancy.md
       - Cluster nodes: administration/nodes/nodes.md
       - Licensing: administration/license/license.md
+      - ECOMET management page: administration/ecomet/ecomet.md
+      - Ports, HTTPS and node certificate: administration/network/network.md
       - Replication: administration/replica/replica.md
       - Git module: administration/git/git.md
       - Diagnostics of Runtime objects: administration/diagnostics/diagnostics.md

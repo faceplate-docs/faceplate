@@ -68,7 +68,7 @@ Commands of steps 3, 6, 12 and 15 are run in the node console. How to open it an
 
 ## ECOMET management page
 
-Steps 6, 12 and 13 need the database management page: `http://<server>:8000/static/admin.html`, log in with the built-in account. Addresses are in [«General information», section «ECOMET»](../../general/project_structure/FACEPLATE-start.md#ecomet).
+Steps 6, 12 and 13 need the database management page: `http://<server>:8000/static/admin.html`, log in with the built-in account. About the page itself, see [ECOMET management page](../ecomet/ecomet.md).
 
 The page shows database folders starting from `/root`:
 
@@ -165,6 +165,8 @@ Unpacking replaces `faceplate/releases/<version>/vm.args` with the default file.
 | `+MIscs` | The previous value |
 
 Parameters are described in [«Redundancy», section «Virtual machine settings (vm.args)»](../redundancy/redundancy.md#virtual-machine-settings-vmargs).
+
+Unpacking also puts the shipped node certificate into `faceplate/etc/certs` and settings files with default ports into `faceplate/releases/<version>/apps`. If you replaced the certificate or changed ports, restore the `etc/certs` files from `faceplate_backup` and repeat the changes in the settings files, see [«Ports, HTTPS and node certificate», section «After an update»](../network/network.md#after-an-update).
 
 ### 10. Start
 

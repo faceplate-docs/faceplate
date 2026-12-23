@@ -22,9 +22,9 @@ exclude_docs: |
 
 nav:
   - Общие сведения:
+      - Что такое FACEPLATE: readme.md
       - Интерфейсы FACEPLATE: general/interfaces/interfaces.md
-      - Общие сведения, запуск и лицензирование: readme.md
-      - Первые шаги в FACEPLATE Studio: general/project_structure/FACEPLATE-start.md
+      - "Общий вид: папки и объекты проекта": general/general_view/general_view.md
       - Установка в Docker-контейнере: general/docker/deploy as docker.md
   - Доступ:
       - Вход и сеансы: access/login.md
@@ -75,6 +75,7 @@ nav:
       - Строка состояния и связь: operator/status.md
       - Воспроизведение архива: operator/playback.md
   - Объекты проекта:
+      - Модель объектов проекта: project_objects/object_model/object_model.md
       - Примитивы: project_objects/primitives/primitives.md
       - Прототипы: project_objects/prototypes/prototypes.md
       - Каталоги: project_objects/catalogs/catalogs.md
@@ -118,6 +119,8 @@ nav:
       - Резервирование ресурсов: administration/redundancy/redundancy.md
       - Узлы кластера: administration/nodes/nodes.md
       - Лицензирование: administration/license/license.md
+      - Страница управления ECOMET: administration/ecomet/ecomet.md
+      - Порты, HTTPS и сертификат узла: administration/network/network.md
       - Репликация: administration/replica/replica.md
       - Модуль Git: administration/git/git.md
       - Диагностика объектов Runtime: administration/diagnostics/diagnostics.md

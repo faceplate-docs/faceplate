@@ -36,9 +36,9 @@ You need access to Studio (`http://<server>:9000/fp/studio`) with an account tha
 
 ## Export
 
-The **Export project to file** and **Import project from file** buttons are the third and fourth icons from the top on the right vertical toolbar of Studio: the upper marked one is export, the lower one is import.
+The **Export project to file** and **Import project from file** buttons are the third and fourth icons from the top on the Studio [auxiliary control panel](../../general/interfaces/interfaces.md#studio) (on the right): the upper marked one is export, the lower one is import.
 
-![Project export and import buttons on the Studio right toolbar](images/import_export_01_toolbar_buttons.png)
+![Project export and import buttons on the Studio auxiliary control panel](images/import_export_01_toolbar_buttons.png)
 
 ![Project export window with the list of sections](images/import_export_02_export.png)
 
@@ -91,6 +91,8 @@ Switch combinations:
 | **Delete**, **create** and **Update** | Created | Gets the fields from the file | Deleted | Making the project an exact copy of the file |
 | **Delete** | Not created | Not changed | Deleted | Only removing from the project what is not in the file |
 
+The project root and the `@FIXED SCREEN AREA` folder exist in every project, so **create** alone does not change them and does not write their screens from the file. If the source project has screens at the root itself or a fixed screen, turn on **create** and **Update**.
+
 An import with **Delete** also deletes objects created in the project after the file was made. Before such an import, save an export file of the current project: what was deleted can be restored from it by an import with **create**.
 
 The **ignore** list on import must match the list the file was exported with. Sections checked on export are absent from the file, and an import with **Delete** removes their contents from the project. For example, if `users` and `usergroups` were checked on export but not on import, the import deletes the users and roles of the project, including the built-in ones.
@@ -109,9 +111,9 @@ An Excel table is used to fill in fields of many objects at once: enter serial n
 | Deletes objects on load | Yes, with the **Delete** switch | No |
 | When to use | Moving a project, backup | Bulk editing of fields, creating objects from a list |
 
-The **Export .xlsx** and **Import .xlsx** buttons are the first and second icons from the top on the right toolbar of Studio. They work in the **General View** and in the **Catalogs** and **Localization** sections; in other sections they are inactive. This section covers the General View. Exchanging catalog records is described in [«Catalogs», section «Excel exchange»](../catalogs/catalogs.md#excel-exchange), exchanging the dictionary in [«Localization», section «Exchange via Excel»](../localization/localization.md#exchange-via-excel).
+The **Export .xlsx** and **Import .xlsx** buttons are the first and second icons from the top on the Studio auxiliary control panel. They work in the **General View** and in the **Catalogs** and **Localization** sections; in other sections they are inactive. This section covers the General View. Exchanging catalog records is described in [«Catalogs», section «Excel exchange»](../catalogs/catalogs.md#excel-exchange), exchanging the dictionary in [«Localization», section «Exchange via Excel»](../localization/localization.md#exchange-via-excel).
 
-![The Excel exchange buttons on the right toolbar of Studio](images/import_export_04_excel_buttons.png)
+![The Excel exchange buttons on the Studio auxiliary control panel](images/import_export_04_excel_buttons.png)
 
 ### Export to Excel
 
@@ -132,7 +134,7 @@ Each type is a separate sheet. The sheet name and the header of the first column
 | Primitive | `primitives@<primitive>` |
 | Prototype | `prototype@<prototype>` |
 
-The first column is the object path, one row is one object. The other columns are fields with the **excel** flag in alphabetical order. Built-in types have a fixed set of fields (`title`, `disabled` and others). Primitives and prototypes add to the system fields their own fields that have the **excel** flag in the **Fields** section, Where the flag is set: [«Primitives», section «Fields»](../primitives/primitives.md#fields), [«Prototypes», section «Fields»](../prototypes/prototypes.md#fields). Catalog fields get the **excel** flag the same way, see [«Catalogs», section «Fields»](../catalogs/catalogs.md#fields).
+The first column is the object path, one row is one object. The other columns are fields with the **excel** flag in alphabetical order. Built-in types have a fixed set of fields (`title`, `disabled` and others). Primitives and prototypes add to the system fields their own fields that have the **excel** flag in the **Fields** section. Where the flag is set: [«Primitives», section «Fields»](../primitives/primitives.md#fields), [«Prototypes», section «Fields»](../prototypes/prototypes.md#fields). Catalog fields get the **excel** flag the same way, see [«Catalogs», section «Fields»](../catalogs/catalogs.md#fields).
 
 In the example, the `xl_demo` folder with two instances of the `pump` primitive is exported. The `rated_power` and `serial_no` fields have the **excel** flag, `in_service` does not, so `in_service` is not in the table:
 
@@ -170,11 +172,11 @@ How values are written:
 
     ![Choosing sheets to load](images/import_export_07_excel_sheets.png)
 
-4. Wait for the `Импорт выполнен успешно` (import completed successfully) message and close it. The object list is refreshed.
+4. Wait for the `Импорт выполнен успешно` message and close it. The object list is refreshed.
 
 In the example, after the load `pump_2` has the new value and `pump_3` appears in the folder:
 
-![The folder after the load: pump_3 appeared](images/import_export_08_excel_result.png)
+![The folder after the load: pump_3 appeared, the pump_2 form shows rated_power = 37](images/import_export_08_excel_result.png)
 
 How the load handles rows and cells:
 

@@ -42,6 +42,9 @@ docs/
 │   │   ├── diagnostics/
 │   │   │   ├── images/  (5 files)
 │   │   │   └── diagnostics.md
+│   │   ├── ecomet/
+│   │   │   ├── images/  (2 files)
+│   │   │   └── ecomet.md
 │   │   ├── git/
 │   │   │   ├── images/  (2 files)
 │   │   │   └── git.md
@@ -51,6 +54,8 @@ docs/
 │   │   ├── logs/
 │   │   │   ├── images/  (1 file)
 │   │   │   └── logs.md
+│   │   ├── network/
+│   │   │   └── network.md
 │   │   ├── nodes/
 │   │   │   ├── images/  (9 files)
 │   │   │   └── nodes.md
@@ -85,7 +90,8 @@ docs/
 │   │   │   ├── sources.md
 │   │   │   └── websocket.md
 │   │   └── plc_connections/
-│   │       ├── images/  (108 files)
+│   │       ├── images/  (107 files)
+│   │       │   └── transformation/  (9 files)
 │   │       ├── examples/
 │   │       │   └── modbus_training_server.py
 │   │       ├── bindings.md
@@ -123,12 +129,13 @@ docs/
 │   ├── general/
 │   │   ├── docker/
 │   │   │   └── deploy as docker.md
-│   │   ├── interfaces/
-│   │   │   ├── images/  (4 files)
-│   │   │   └── interfaces.md
-│   │   └── project_structure/
-│   │       ├── images/  (9 files)
-│   │       └── FACEPLATE-start.md
+│   │   ├── general_view/
+│   │   │   ├── images/  (8 files)
+│   │   │   └── general_view.md
+│   │   └── interfaces/
+│   │       ├── images/  (5 files)
+│   │       └── interfaces.md
+│   ├── images/  (1 file)
 │   ├── integrations/
 │   │   ├── influxdb/
 │   │   │   └── influxdb.md
@@ -189,6 +196,9 @@ docs/
 │   │   ├── localization/
 │   │   │   ├── images/  (9 files)
 │   │   │   └── localization.md
+│   │   ├── object_model/
+│   │   │   ├── images/  (3 files)
+│   │   │   └── object_model.md
 │   │   ├── primitives/
 │   │   │   ├── images/  (10 files)
 │   │   │   └── primitives.md
@@ -214,6 +224,9 @@ docs/
 │   │   ├── diagnostics/
 │   │   │   ├── images/  (5 files)
 │   │   │   └── diagnostics.md
+│   │   ├── ecomet/
+│   │   │   ├── images/  (2 files)
+│   │   │   └── ecomet.md
 │   │   ├── git/
 │   │   │   ├── images/  (2 files)
 │   │   │   └── git.md
@@ -223,6 +236,8 @@ docs/
 │   │   ├── logs/
 │   │   │   ├── images/  (1 file)
 │   │   │   └── logs.md
+│   │   ├── network/
+│   │   │   └── network.md
 │   │   ├── nodes/
 │   │   │   ├── images/  (9 files)
 │   │   │   └── nodes.md
@@ -257,7 +272,8 @@ docs/
 │   │   │   ├── sources.md
 │   │   │   └── websocket.md
 │   │   └── plc_connections/
-│   │       ├── images/  (108 files)
+│   │       ├── images/  (107 files)
+│   │       │   └── transformation/  (9 files)
 │   │       ├── examples/
 │   │       │   └── modbus_training_server.py
 │   │       ├── bindings.md
@@ -295,12 +311,13 @@ docs/
 │   ├── general/
 │   │   ├── docker/
 │   │   │   └── deploy as docker.md
-│   │   ├── interfaces/
-│   │   │   ├── images/  (4 files)
-│   │   │   └── interfaces.md
-│   │   └── project_structure/
-│   │       ├── images/  (9 files)
-│   │       └── FACEPLATE-start.md
+│   │   ├── general_view/
+│   │   │   ├── images/  (8 files)
+│   │   │   └── general_view.md
+│   │   └── interfaces/
+│   │       ├── images/  (5 files)
+│   │       └── interfaces.md
+│   ├── images/  (1 file)
 │   ├── integrations/
 │   │   ├── influxdb/
 │   │   │   └── influxdb.md
@@ -361,6 +378,9 @@ docs/
 │   │   ├── localization/
 │   │   │   ├── images/  (9 files)
 │   │   │   └── localization.md
+│   │   ├── object_model/
+│   │   │   ├── images/  (3 files)
+│   │   │   └── object_model.md
 │   │   ├── primitives/
 │   │   │   ├── images/  (10 files)
 │   │   │   └── primitives.md
@@ -391,15 +411,16 @@ docs/
 Other files at the repository root: `mkdocs.base.yml`, `mkdocs.en.yml` and
 `mkdocs.ru.yml` (site configuration and navigation), `brand/assets/` (logo,
 favicon and brand stylesheet), `tools/` (site build and link checker),
-`Dockerfile`, `deploy/nginx.conf`, `docker-compose.yml` (self-hosting) and
+`requirements.txt` (Python packages for the site build), `Dockerfile`,
+`deploy/nginx.conf`, `docker-compose.yml` (self-hosting) and
 `.github/workflows/docs.yml` (CI and GitHub Pages).
 
 ## Contents (English)
 
 ### General
+- [What FACEPLATE is](docs/en/readme.md)
 - [FACEPLATE interfaces](docs/en/general/interfaces/interfaces.md)
-- [General information, launch and licensing](docs/en/readme.md)
-- [First steps in FACEPLATE Studio: project structure](docs/en/general/project_structure/FACEPLATE-start.md)
+- [General View: project folders and objects](docs/en/general/general_view/general_view.md)
 - [Deploying FACEPLATE in a Docker container](<docs/en/general/docker/deploy as docker.md>)
 
 ### Access
@@ -454,6 +475,7 @@ favicon and brand stylesheet), `tools/` (site build and link checker),
 - [Archive playback](docs/en/operator/playback.md)
 
 ### Project objects
+- [Project object model](docs/en/project_objects/object_model/object_model.md)
 - [Primitives](docs/en/project_objects/primitives/primitives.md)
 - [Prototypes](docs/en/project_objects/prototypes/prototypes.md)
 - [Catalogs](docs/en/project_objects/catalogs/catalogs.md)
@@ -503,6 +525,8 @@ favicon and brand stylesheet), `tools/` (site build and link checker),
 - [Resource redundancy](docs/en/administration/redundancy/redundancy.md)
 - [Cluster nodes](docs/en/administration/nodes/nodes.md)
 - [Licensing](docs/en/administration/license/license.md)
+- [ECOMET management page](docs/en/administration/ecomet/ecomet.md)
+- [Ports, HTTPS and node certificate](docs/en/administration/network/network.md)
 - [Replication](docs/en/administration/replica/replica.md)
 - [Git module](docs/en/administration/git/git.md)
 - [Diagnostics of Runtime objects](docs/en/administration/diagnostics/diagnostics.md)

@@ -1,12 +1,11 @@
 # Starting and stopping a node
 
-For the integration engineer.
-
 # Contents
 
 - [Glossary](#glossary)
 - [Introduction](#introduction)
 - [Main part](#main-part)
+    - [User for starting](#user-for-starting)
     - [Open files limit](#open-files-limit)
     - [Starting in a window and in the background](#starting-in-a-window-and-in-the-background)
     - [Starting in a window](#starting-in-a-window)
@@ -24,6 +23,8 @@ For the integration engineer.
 | Node | One running FACEPLATE server. A node name looks like `fp@<server>`, see [«Cluster nodes»](../nodes/nodes.md) |
 | Installation directory | The folder on the server where FACEPLATE is installed. It contains the `bin`, `erts-<version>`, `etc`, `lib` and `releases` folders. After the first start the `logs` folder and the `DB` database appear in it, after a start in the background the `log` folder, and after the Git module is connected to a repository the `cvs` folder |
 | Node console | The command line of a running node where commands are run |
+| Open files limit | How many files a process may keep open at the same time; network connections also count as files. Set with `ulimit -n` |
+| Hard limit | The ceiling of the open files limit: the user cannot raise the limit above it. Shown by `ulimit -Hn`, raised in the operating system settings with root rights |
 
 # Introduction
 
@@ -32,6 +33,17 @@ A node is started and stopped with commands in a server terminal (for example, o
 A node is started in a terminal window or in the background. This decides what happens to the node when the window is closed, and how its console is opened.
 
 # Main part
+
+## User for starting
+
+A node does not need root rights. It is started as the user who owns the installation directory: on start the node creates the `DB` database and the logs in it, so the user needs write access to the directory.
+
+Without write access the node does not start:
+
+- when started in a window, the terminal shows an `open_failed` error for `logs/console.log` with the reason `eacces`;
+- when started in the background, the command answers `mkdir: cannot create directory '<installation directory>/log': Permission denied`.
+
+A node is always started as the same user. If the node was started as root even once, the files it created belong to root, and the node no longer starts as the owner of the directory: in a window with the same `eacces` error, in the background with the line `failed to start, user '' does not have write privileges on …`. To make the start work again, stop the node (see [«Stopping»](#stopping)) and, with root rights, give the whole content of the installation directory back to its owner and delete the folder named in the background start message.
 
 ## Open files limit
 
@@ -44,6 +56,8 @@ ulimit -n <limit>
 `<limit>` is a number from 200,000. The command acts only in this terminal, so it is repeated before every start.
 
 With a lower limit the node process starts, but FACEPLATE does not work: Studio does not open, and the line `ulimit <current> is less than minimum 200000` appears in `logs/console.log`, `logs/error.log` and where the start messages are shown: in the terminal window (start in a window) or in `log/erlang.log.<number>` (start in the background). Stop the node (see [«Stopping»](#stopping)), set the limit and start again.
+
+If `ulimit -n` answers `cannot modify limit: Operation not permitted`, the user's hard limit is lower than needed. It is raised in the operating system settings with root rights, and then you log in to the server again: a session that is already open keeps the old one.
 
 ## Starting in a window and in the background
 
@@ -136,4 +150,4 @@ To start in the background, write `daemon` instead of `console`. After that the 
 
 # Conclusion
 
-Before the start the open files limit is set to at least 200,000. A node is started in a window (`console`) or in the background (`daemon`): in a window the node works while the terminal is open, in the background regardless of it. The start is confirmed by the `FACEPLATE STARTED` line and an open Studio. The console of a running node is opened with `remote_console`, the node is stopped with `stop`. A node is attached to a cluster for the first time by starting it with `ATTACH_TO`, and after all nodes were stopped the node stopped last is started first with `FORCE_START`.
+A node is started as the owner of the installation directory, root rights are not needed. Before the start the open files limit is set to at least 200,000. A node is started in a window (`console`) or in the background (`daemon`): in a window the node works while the terminal is open, in the background regardless of it. The start is confirmed by the `FACEPLATE STARTED` line and an open Studio. The console of a running node is opened with `remote_console`, the node is stopped with `stop`. A node is attached to a cluster for the first time by starting it with `ATTACH_TO`, and after all nodes were stopped the node stopped last is started first with `FORCE_START`.

@@ -95,7 +95,7 @@ The language is remembered in the browser and in the user account. If the chosen
 
 Excel is convenient for handing the dictionary to a translator and loading the result.
 
-**Export.** On the right panel of the **Localization** section click **Export .xlsx**. The browser saves the file `localization.xlsx`: sheet `localization`, columns `key` and `loc_<language code>` for each language.
+**Export.** On the auxiliary control panel in the **Localization** section click **Export .xlsx**. The browser saves the file `localization.xlsx`: sheet `localization`, columns `key` and `loc_<language code>` for each language.
 
 | key | loc_en | loc_kz | loc_ru |
 |---|---|---|---|

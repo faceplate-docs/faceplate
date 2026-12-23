@@ -96,9 +96,9 @@ In the example `petrov` signs in to Runtime, but in Studio gets the no-access me
 
 The **Authorization history** window shows the date and time of the last successful (row **Successful entry**) and the last unsuccessful (row **Unsuccessful entry**) sign-in under the account of the current session. If there was no such sign-in, the row shows "Not found". The successful sign-in is usually the one that started the current session.
 
-In Studio the window opens with the clock icon on the right panel.
+In Studio the window opens with the clock icon on the auxiliary control panel.
 
-![Authorization history icon on the Studio right panel](images/login_08.png)
+![Authorization history icon on the Studio auxiliary control panel](images/login_08.png)
 
 In Runtime — the **Authorization history** item of the menu (☰).
 

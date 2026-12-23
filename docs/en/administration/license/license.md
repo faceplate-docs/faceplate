@@ -19,7 +19,7 @@ This document is for the integration engineer who puts FACEPLATE nodes into oper
 | Term | Meaning |
 |---|---|
 | Node | One FACEPLATE server named like `fp@<host>`. Cluster nodes are listed on the **Servers** panel, see [Cluster nodes](../nodes/nodes.md) |
-| Node license | Permission for a specific node to run. Uploaded to each node separately |
+| Node license | A license issued for a specific node. Uploaded to each node separately; the license terms are defined by the FACEPLATE usage agreement |
 | Station parameters file | The `<node name>.stn` file that Studio saves for a node. The supplier issues the license from it |
 | License file | The `.lcn` file received from the supplier. It is uploaded to the node it was issued for |
 | End date | The last day the license is valid, as `YYYY-MM-DD` |
@@ -66,19 +66,19 @@ Click the **License** value in the node card. The **Node license <node name>** w
 | Element | Purpose |
 |---|---|
 | **End date** | The last day the license is valid. Empty if there is no license |
-| **Info** | License details. If there is no license, the reason is shown here, for example `no_license` |
+| **Info** | License details, if the supplier provided them. If there is no license, the reason is shown here, for example `no_license` |
 | **Station parameters** | Saves the station parameters file `<node name>.stn` to the browser's downloads folder |
 | **Upload license** | Opens the **Select license file** window to upload a `.lcn` file |
 
 ## Obtaining and uploading a license
 
 1. On the **Servers** panel, open **License** of the node and click **Station parameters**. The browser saves a file such as `fp@server1.fp.stn`.
-2. Send the file to the FACEPLATE supplier. You will receive a `.lcn` license file for this node in return.
+2. Send the file to `support@faceplate.io`. You will receive a `.lcn` license file for this node in return.
 3. In the same window click **Upload license** → **Select files...** → choose the `.lcn` file → **ok**.
 
 ![The Select license file window](images/license_04_upload.png)
 
-After the upload a success message appears, **End date** and **Info** are filled in the window, and **License** in the node card. Runtime shows the new license in its menu without a restart.
+After the upload a success message appears, and the window and the node card show the license end date. Runtime shows the new license in its menu without a restart.
 
 In a cluster, repeat the steps for each node: the station parameters file describes one node and the server it runs on. If you upload a file issued for another node, an **ERROR!** window with `invalid_license` appears and the node license does not change.
 
@@ -86,9 +86,11 @@ In a cluster, repeat the steps for each node: the station parameters file descri
 
 For the same reason a new license is needed if the node is moved to another server or its name in `vm.args` is changed: save the station parameters file again at the new location.
 
+The uploaded license is stored in the node's database. If the node's database is deleted or replaced with a new one, it holds no license: upload the node's `.lcn` file again.
+
 ## A node without a license
 
-A node without a license works as usual: the project does not stop, and Studio and Runtime restrict nothing. Studio does not warn about the missing license by itself: the missing license is visible on the **Servers** panel and in Runtime:
+Which capabilities are available on a node without a license is defined by the FACEPLATE usage agreement. Studio does not warn about the missing license by itself: the missing license is visible on the **Servers** panel and in Runtime:
 
 - in Studio, **License** in the node card shows `...`, **End date** in the **Node license** window is empty and **Info** shows `no_license`;
 - in Runtime, the `master license` line in the menu shows `no` in bold;
@@ -102,7 +104,7 @@ Everyone working in Runtime on this node sees the notification, including the op
 
 ## License expiry
 
-If fewer than 5 days are left before the end date, Runtime shows the `master license` line in bold and every 10 minutes displays the notification «The license expires on <date>! Please, extend it». After the end date the node shows the same as [a node without a license](#a-node-without-a-license): **License** `...` in Studio, `no` and the «Invalid license!» notification in Runtime; the project keeps running. To extend the license, obtain a new `.lcn` file as described in [Obtaining and uploading a license](#obtaining-and-uploading-a-license) and upload it over the old one.
+If fewer than 5 days are left before the end date, Runtime shows the `master license` line in bold and every 10 minutes displays the notification «The license expires on <date>! Please, extend it». After the end date the node shows the same as [a node without a license](#a-node-without-a-license): **License** `...` in Studio, `no` and the «Invalid license!» notification in Runtime. Only **Info** in the **Node license** window differs: it shows `license_expired` instead of `no_license`. To extend the license, obtain a new `.lcn` file as described in [Obtaining and uploading a license](#obtaining-and-uploading-a-license) and upload it over the old one.
 
 # Conclusion
 

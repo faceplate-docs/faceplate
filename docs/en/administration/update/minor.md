@@ -86,6 +86,8 @@ Unpacking puts the new version's `faceplate/releases/<version>/vm.args` file wit
 
 Parameters are described in [«Redundancy», section «Virtual machine settings (vm.args)»](../redundancy/redundancy.md#virtual-machine-settings-vmargs).
 
+Unpacking also puts the shipped node certificate into `faceplate/etc/certs` and settings files with default ports into `faceplate/releases/<version>/apps`. If you replaced the certificate or changed ports, restore the `etc/certs` files from `faceplate_backup` and repeat the changes in the settings files, see [«Ports, HTTPS and node certificate», section «After an update»](../network/network.md#after-an-update).
+
 The database remembers the names of its nodes. If the name in `vm.args` differs from the previous one, the node does not start: it waits for the node with the previous name. `console.log` repeats the lines `trying to connect to 'fp@<previous name>' node` and `'fp@<previous name>' node is not available`, and Studio does not open. Stop the node, correct `-name` and start it again.
 
 ### 9. Start

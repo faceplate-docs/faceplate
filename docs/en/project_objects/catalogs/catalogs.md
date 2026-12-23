@@ -179,9 +179,9 @@ Catalogs in the **Catalogs** list and records in **Content** are copied and dele
 
 Excel is convenient for filling in and editing records in bulk.
 
-**Export.** In the **Catalogs** section click **Export .xlsx** on the right panel: the upper of the marked buttons. In the selection window select the catalogs (several with Ctrl) and click **Ok**. The **Select all** button exports all catalogs at once. The browser saves the file `faceplate_project.xlsx`.
+**Export.** In the **Catalogs** section click **Export .xlsx** on the auxiliary control panel: the upper of the marked buttons. In the selection window select the catalogs (several with Ctrl) and click **Ok**. The **Select all** button exports all catalogs at once. The browser saves the file `faceplate_project.xlsx`.
 
-![Excel exchange buttons on the right panel of Studio](images/11_xlsx_buttons.png)
+![Excel exchange buttons on the Studio auxiliary control panel](images/11_xlsx_buttons.png)
 
 ![Selecting catalogs for export](images/12_xlsx_select.png)
 
