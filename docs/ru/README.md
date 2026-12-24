@@ -13,8 +13,11 @@
 
 - [Рабочий стол и навигатор](operator/getting-started.md)
 - [Строка состояния и связь](operator/status.md)
+- [Мониторинг объектов](operator/monitoring.md)
+- [Управление оборудованием](operator/control.md)
 - [Тревоги и события](operator/alarms.md)
 - [Тренды](operator/trends.md)
+- [Отчёты и выгрузка данных](operator/reports.md)
 - [Воспроизведение архива](operator/playback.md)
 
 ## [Руководство инженера проекта](engineer/README.md)
@@ -82,6 +85,7 @@
 ### Экраны и мнемосхемы
 
 - [Редактор мнемосхем](engineer/screens/editor.md)
+- [Готовые UI-элементы](engineer/screens/ui-elements.md)
 - [Графические элементы](engineer/screens/graphics.md)
 - [Кнопки и ввод значений](engineer/screens/controls.md)
 - [Выбор из списков](engineer/screens/lists.md)

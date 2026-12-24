@@ -15,17 +15,10 @@ plugins:
         - en
 
 # Pages without material yet are listed in PLAN.md and kept off the site.
-# Pages without material yet are listed in PLAN.md and kept off the site.
-# Pages without material yet are listed in PLAN.md and kept off the site.
-# Pages without material yet are listed in PLAN.md and kept off the site.
 exclude_docs: |
   .DS_Store
   *.docx
   ~$*
-  /operator/monitoring.md
-  /operator/control.md
-  /operator/reports.md
-  /engineer/screens/ui-elements.md
 
 nav:
   - Главная: README.md
@@ -38,8 +31,11 @@ nav:
       - О разделе: operator/README.md
       - "Рабочий стол и навигатор": operator/getting-started.md
       - "Строка состояния и связь": operator/status.md
+      - "Мониторинг объектов": operator/monitoring.md
+      - "Управление оборудованием": operator/control.md
       - "Тревоги и события": operator/alarms.md
       - "Тренды": operator/trends.md
+      - "Отчёты и выгрузка данных": operator/reports.md
       - "Воспроизведение архива": operator/playback.md
   - Руководство инженера проекта:
       - О разделе: engineer/README.md
@@ -96,6 +92,7 @@ nav:
       - Экраны и мнемосхемы:
           - О разделе: engineer/screens/README.md
           - "Редактор мнемосхем": engineer/screens/editor.md
+          - "Готовые UI-элементы": engineer/screens/ui-elements.md
           - "Графические элементы": engineer/screens/graphics.md
           - "Кнопки и ввод значений": engineer/screens/controls.md
           - "Выбор из списков": engineer/screens/lists.md

@@ -67,6 +67,7 @@
 ## Экраны и мнемосхемы
 
 - [Редактор мнемосхем](screens/editor.md)
+- [Готовые UI-элементы](screens/ui-elements.md)
 - [Графические элементы](screens/graphics.md)
 - [Кнопки и ввод значений](screens/controls.md)
 - [Выбор из списков](screens/lists.md)
