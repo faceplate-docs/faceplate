@@ -5,6 +5,7 @@
 ## Общие сведения
 
 - [Что такое FACEPLATE](overview/README.md)
+- [Архитектура](overview/architecture.md)
 - [Интерфейсы FACEPLATE](overview/interfaces.md)
 - [Глоссарий](overview/glossary.md)
 
@@ -72,8 +73,10 @@
 ### Расчёты и скрипты
 
 - [Расчёты](engineer/calculations.md)
+- [Топологическая раскраска схем (graph_engine)](engineer/graph-engine.md)
 - [Пользовательские скрипты](engineer/scripts.md)
 - [Библиотечные модули](engineer/library-modules.md)
+- [Язык запросов](engineer/query-language.md)
 - [Диагностика объектов Runtime](engineer/runtime-diagnostics.md)
 
 ### Экраны и мнемосхемы
@@ -95,6 +98,9 @@
 
 ### Интеграции и API
 
+- [API платформы](engineer/api/README.md)
+- [API объектов (CRUD)](engineer/api/objects-crud.md)
+- [API архивов](engineer/api/archives-api.md)
 - [REST API](engineer/api/rest-api.md)
 - [Microsoft Power BI](engineer/integrations/power-bi.md)
 - [OPC UA: пример с Prosys](engineer/integrations/opc-ua-prosys.md)
@@ -106,6 +112,10 @@
 
 ### Развёртывание
 
+- [Системные требования](admin/requirements.md)
+- [Установка](admin/installation.md)
+- [Конфигурация](admin/configuration.md)
+- [Проекты и запуск на чистой БД](admin/projects.md)
 - [Запуск в Docker](admin/docker.md)
 - [Запуск и остановка узла](admin/start-stop.md)
 - [Лицензирование](admin/license.md)
@@ -121,6 +131,7 @@
 ### Данные и отказоустойчивость
 
 - [Хранилища](admin/storage.md)
+- [Резервное копирование и восстановление](admin/backup-restore.md)
 - [Historian-сервер](admin/historian.md)
 - [Узлы кластера](admin/nodes.md)
 - [Резервирование ресурсов](admin/redundancy.md)
@@ -138,3 +149,4 @@
 ## [Справочник](reference/README.md)
 
 - [Сводная таблица протоколов](reference/protocols.md)
+- [История изменений](reference/changelog.md)

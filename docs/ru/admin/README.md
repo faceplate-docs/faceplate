@@ -6,6 +6,10 @@
 
 ## Развёртывание
 
+- [Системные требования](requirements.md)
+- [Установка](installation.md)
+- [Конфигурация](configuration.md)
+- [Проекты и запуск на чистой БД](projects.md)
 - [Запуск в Docker](docker.md)
 - [Запуск и остановка узла](start-stop.md)
 - [Лицензирование](license.md)
@@ -21,6 +25,7 @@
 ## Данные и отказоустойчивость
 
 - [Хранилища](storage.md)
+- [Резервное копирование и восстановление](backup-restore.md)
 - [Historian-сервер](historian.md)
 - [Узлы кластера](nodes.md)
 - [Резервирование ресурсов](redundancy.md)

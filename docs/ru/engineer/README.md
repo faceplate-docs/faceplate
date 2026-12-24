@@ -58,8 +58,10 @@
 ## Расчёты и скрипты
 
 - [Расчёты](calculations.md)
+- [Топологическая раскраска схем (graph_engine)](graph-engine.md)
 - [Пользовательские скрипты](scripts.md)
 - [Библиотечные модули](library-modules.md)
+- [Язык запросов](query-language.md)
 - [Диагностика объектов Runtime](runtime-diagnostics.md)
 
 ## Экраны и мнемосхемы
@@ -81,6 +83,9 @@
 
 ## Интеграции и API
 
+- [API платформы](api/README.md)
+- [API объектов (CRUD)](api/objects-crud.md)
+- [API архивов](api/archives-api.md)
 - [REST API](api/rest-api.md)
 - [Microsoft Power BI](integrations/power-bi.md)
 - [OPC UA: пример с Prosys](integrations/opc-ua-prosys.md)

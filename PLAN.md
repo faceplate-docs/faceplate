@@ -10,22 +10,29 @@
 
 | Страница | Тема | RU | Откуда взять |
 |---|---|---|---|
-| overview/architecture.md | Архитектура | — | исходники, `overview/README.md` |
 | operator/monitoring.md | Мониторинг объектов | — | стенд |
 | operator/control.md | Управление оборудованием | — | стенд |
 | operator/reports.md | Отчёты и выгрузка данных | — | стенд, `engineer/screens/reports.md` |
-| engineer/query-language.md | Язык запросов | — | исходники |
-| engineer/graph-engine.md | Топологическая раскраска схем (graph_engine) | — | исходники |
 | engineer/screens/ui-elements.md | Готовые UI-элементы | — | исходники, стенд |
-| engineer/api/README.md | API платформы | — | исходники |
-| engineer/api/objects-crud.md | API объектов (CRUD) | — | исходники |
-| engineer/api/archives-api.md | API архивов | — | исходники |
-| admin/requirements.md | Системные требования | — | `overview/interfaces.md`, стенд |
-| admin/installation.md | Установка | — | исходники (сборка релиза), стенд |
-| admin/configuration.md | Конфигурация | — | исходники, стенд |
-| admin/projects.md | Проекты и запуск на чистой БД | — | стенд |
-| admin/backup-restore.md | Резервное копирование и восстановление | — | стенд |
-| reference/changelog.md | История изменений | — | история релизов |
+
+## Написано по исходному коду
+
+Черновики по исходникам версии 4.0.7. В рабочей ветке этих страниц нет.
+
+| Страница | Тема | RU | Что проверить |
+|---|---|---|---|
+| overview/architecture.md | Архитектура | черновик | подтверждение разработчиков |
+| engineer/query-language.md | Язык запросов | черновик | примеры на стенде, полный список функций ECOMET |
+| engineer/graph-engine.md | Топологическая раскраска схем (graph_engine) | черновик | снимки, обмен между двумя узлами |
+| engineer/api/README.md | API платформы | черновик | примеры на стенде |
+| engineer/api/objects-crud.md | API объектов (CRUD) | черновик | примеры на стенде |
+| engineer/api/archives-api.md | API архивов | черновик | примеры на стенде |
+| admin/requirements.md | Системные требования | черновик | рекомендованные конфигурации |
+| admin/installation.md | Установка | черновик | где клиент получает архив, пример службы systemd |
+| admin/configuration.md | Конфигурация | черновик | папка архивов новой установки, смена служебного пароля |
+| admin/projects.md | Проекты и запуск на чистой БД | черновик | шаги на стенде |
+| admin/backup-restore.md | Резервное копирование и восстановление | черновик | восстановление на стенде |
+| reference/changelog.md | История изменений | черновик | дата 4.0.7, состав изменений |
 
 ## Перенесено из рабочей ветки
 
