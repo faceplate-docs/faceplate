@@ -4,125 +4,73 @@
   <em>Physical AI for energy and industrial infrastructure</em> · <a href="https://faceplate.io/">faceplate.io</a>
 </p>
 
-# Faceplate Documentation
+# Документация FACEPLATE
 
-Documentation for **FACEPLATE**, a software package for collecting data from
-industrial equipment and IoT sources, converting it into information, storing
-it, and giving access to it through the **Studio** (development) and
-**Runtime** (operator) web interfaces.
+FACEPLATE — SCADA/EMS-платформа: собирает данные с промышленного оборудования и IoT-источников, хранит их, обрабатывает и показывает. Проект создают в **Studio**, операторы работают в **Runtime**.
 
-**Published site:** <https://faceplate-docs.github.io/faceplate/>
-(English at [/en/](https://faceplate-docs.github.io/faceplate/en/), Russian at
-[/ru/](https://faceplate-docs.github.io/faceplate/ru/)).
+Документация версии 4.0 выпускается на русском языке. Полное оглавление — в [docs/ru/README.md](docs/ru/README.md).
 
-The documentation is kept in two languages under `docs/en` and `docs/ru`.
-This README links to the English pages only; the Russian version is read on
-the published site. Source `.docx` files that some pages were converted from
-live in `docs/source`.
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how pages are organised and
-[DEPLOYMENT.md](DEPLOYMENT.md) for how the documentation website is built
-and deployed (MkDocs + Material, Docker or GitHub Pages).
+[English version](#english-version) · [Сайт документации](https://faceplate-docs.github.io/faceplate/)
 
-## Repository structure
+## С чего начать
 
-The English tree still uses the earlier layout; the Russian tree follows
-[PLAN.md](PLAN.md).
+| Вы | Начните с раздела |
+|---|---|
+| Знакомитесь с продуктом | [Что такое FACEPLATE](docs/ru/overview/README.md) |
+| Оператор или диспетчер | [Руководство оператора](docs/ru/operator/README.md) |
+| Инженер проекта | [Руководство инженера проекта](docs/ru/engineer/README.md) |
+| Администратор | [Руководство администратора](docs/ru/admin/README.md) |
+| Ищете сводные таблицы и историю изменений | [Справочник](docs/ru/reference/README.md) |
+
+Часто нужны:
+
+- [Установка](docs/ru/admin/installation.md) и [развёртывание в Docker](docs/ru/admin/docker.md)
+- [Модель объектов проекта](docs/ru/engineer/project-model.md)
+- [Импорт проекта из файла](docs/ru/engineer/import-project.md)
+- [Каталог PLC-соединений](docs/ru/engineer/connections/README.md)
+- [Архивы](docs/ru/engineer/archives.md) и [тревоги](docs/ru/engineer/alarms.md)
+- [Редактор мнемосхем](docs/ru/engineer/screens/editor.md)
+- [API платформы](docs/ru/engineer/api/README.md)
+- [Резервное копирование и восстановление](docs/ru/admin/backup-restore.md)
+- [История изменений](docs/ru/reference/changelog.md)
+
+## Структура репозитория
 
 ```
 docs/
-├── en/
-│   ├── Archives/
-│   │   ├── images/  (29 files)
-│   │   └── Archives.md
-│   ├── git/
-│   │   └── git_en.md
-│   ├── historian/
-│   │   └── historian_server_en.md
-│   ├── IoT/
-│   │   ├── images/  (15 files)
-│   │   └── IoT.md
-│   ├── machine_learning/
-│   │   ├── forecasting_models_en.md
-│   │   └── project_export_en.md
-│   ├── plc_connections/
-│   │   ├── images/  (63 files)
-│   │   ├── diagnostics_en.md
-│   │   ├── general_en.md
-│   │   ├── old_plc_opcua_client_connection_en.md
-│   │   ├── old_plc_opcua_server_connection_en.md
-│   │   ├── old_plc_s7_connection_en.md
-│   │   ├── plc_ethernet_ip_connection_en.md
-│   │   ├── plc_iec101_client_connection_en.md
-│   │   ├── plc_iec101_server_connection_en.md
-│   │   ├── plc_iec104_client_connection_en.md
-│   │   ├── plc_iec104_server_connection_en.md
-│   │   ├── plc_mbus_connection_en.md
-│   │   ├── plc_modbus_connection_en.md
-│   │   ├── plc_opcda_connection_en.md
-│   │   ├── plc_snmp_connection_en.md
-│   │   └── transformation_en.md
-│   ├── PowerBI_en/
-│   │   ├── images/  (1 file)
-│   │   └── PowerBi_FP_en.md
-│   ├── Project_strucure/
-│   │   ├── images/  (9 files)
-│   │   └── FACEPLATE-start.md
-│   ├── quick_start/
-│   │   ├── connectivity/
-│   │   │   ├── influxdb/
-│   │   │   │   └── influxdb_en.md
-│   │   │   ├── opc_ua/
-│   │   │   │   └── opc_ua_client.md
-│   │   │   ├── powerbi/
-│   │   │   │   └── powerbi_en.md
-│   │   │   └── rest api/
-│   │   │       └── rest api.md
-│   │   ├── prptotypes/
-│   │   │   ├── influxdb/
-│   │   │   │   └── influxdb_en.md
-│   │   │   ├── pump/
-│   │   │   │   └── pump_en.md
-│   │   │   └── sensor/
-│   │   │       └── sensor_en.md
-│   │   └── deploy as docker.md
-│   ├── Redundancy/
-│   │   ├── images/  (6 files)
-│   │   └── Redundancy_en.md
-│   ├── storage/
-│   │   ├── images/  (10 files)
-│   │   └── Storage_en.md
-│   └── readme.md
-├── ru/                    (Russian, the 4.0 release structure)
-│   ├── overview/          what FACEPLATE is, its interfaces
-│   ├── operator/          operator guide
-│   ├── engineer/          project engineer guide
+├── ru/              русская документация 4.0
+│   ├── overview/    что такое FACEPLATE, архитектура, интерфейсы, глоссарий
+│   ├── operator/    руководство оператора
+│   ├── engineer/    руководство инженера проекта
 │   │   ├── api/
 │   │   ├── connections/
 │   │   ├── integrations/
 │   │   └── screens/
-│   ├── admin/             administrator guide
-│   ├── reference/         summary tables
-│   ├── assets/            images, by section and page
-│   └── README.md          table of contents
-└── source/
-    ├── git_ru.docx
-    ├── iot_ru.docx
-    ├── PLC-соединения OPC client.docx
-    ├── PLC-соединения OPC server.docx
-    ├── PLC_connections.docx
-    ├── powerbi_ru.docx
-    ├── Quick start.docx
-    ├── quick_start.docx
-    └── readme_ru.docx
+│   ├── admin/       руководство администратора
+│   ├── reference/   сводные таблицы, история изменений
+│   └── assets/      изображения по разделам и страницам
+├── en/              английские страницы: прежняя структура и заглушки под новую
+└── source/          исходные файлы .docx
+templates/           шаблоны страниц
+tools/               сборка сайта и проверка ссылок
+brand/               логотип и стили сайта
+mkdocs.*.yml         настройки сайта и меню
 ```
 
-Other files at the repository root: `mkdocs.base.yml`, `mkdocs.en.yml` and
-`mkdocs.ru.yml` (site configuration and navigation), `brand/assets/` (logo,
-favicon and brand stylesheet), `tools/` (site build and link checker),
-`Dockerfile`, `deploy/nginx.conf`, `docker-compose.yml` (self-hosting) and
-`.github/workflows/docs.yml` (CI and GitHub Pages).
+## Для авторов
 
-## Contents (English)
+- [CONTRIBUTING.md](CONTRIBUTING.md) — правила оформления страниц
+- [PLAN.md](PLAN.md) — состояние каждой страницы и что осталось проверить
+- [DEPLOYMENT.md](DEPLOYMENT.md) — сборка и публикация сайта
+
+## English version
+
+**FACEPLATE** collects data from industrial equipment and IoT sources, stores and processes it, and gives access to it through the **Studio** (development) and **Runtime** (operator) web interfaces.
+
+Release 4.0 is documented in Russian. The English pages below describe earlier material and keep the previous layout; they have not been updated for 4.0.
+
+<details>
+<summary>Contents (English)</summary>
 
 ### General
 - [General information, launch and licensing](docs/en/readme.md)
@@ -171,3 +119,5 @@ favicon and brand stylesheet), `tools/` (site build and link checker),
 ### Administration
 - [Resource redundancy](docs/en/Redundancy/Redundancy_en.md)
 - [Git module](docs/en/git/git_en.md)
+
+</details>
