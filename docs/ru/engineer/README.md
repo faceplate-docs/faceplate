@@ -1,31 +1,95 @@
 # Руководство инженера проекта
 
-> Тип: концепция · Статус: черновик
+> Тип: концепция · Статус: на проверке
 
-Для инженеров, которые создают и сопровождают проект на FACEPLATE: объекты, связь с ПЛК, архивы, расчёты, экраны.
+Для инженеров, которые создают и сопровождают проект на FACEPLATE: объекты, связь с оборудованием, архивы, расчёты, экраны.
 
-## Кому адресован раздел
+## Модель проекта
 
-<!-- TODO -->
+- [Модель объектов проекта](project-model.md)
+- [Общий вид: папки и объекты](general-view.md)
+- [Прототипы](prototypes.md)
+- [Примитивы](primitives.md)
+- [Каталоги](catalogs.md)
+- [Локализация](localization.md)
+- [Импорт и экспорт проекта](import-export.md)
+- [Версионирование проекта (Git)](versioning.md)
 
-## Типовой порядок создания проекта
+## Связь с оборудованием
 
-<!-- TODO -->
+- [Каталог PLC-соединений](connections/README.md)
+- [Учебный пример Modbus TCP](connections/getting-started.md)
+- [Подготовка полей и привязки](connections/bindings.md)
+- [Преобразования](connections/transformation.md)
+- [Проверка PLC-обмена](connections/diagnostics.md)
+- [Modbus TCP/RTU](connections/modbus.md)
+- [МЭК 60870-5-101, клиент](connections/iec-101-client.md)
+- [МЭК 60870-5-101, сервер](connections/iec-101-server.md)
+- [МЭК 60870-5-104, клиент](connections/iec-104-client.md)
+- [МЭК 60870-5-104, сервер](connections/iec-104-server.md)
+- [МЭК 101/104: типы и атрибуты](connections/iec-reference.md)
+- [OPC UA, клиент](connections/opc-ua-client.md)
+- [OPC UA, сервер](connections/opc-ua-server.md)
+- [OPC DA (Classic)](connections/opc-da.md)
+- [Siemens S7 (ISO-on-TCP)](connections/s7.md)
+- [EtherNet/IP](connections/ethernet-ip.md)
+- [SNMP](connections/snmp.md)
+- [M-Bus](connections/m-bus.md)
+- [МЭК 62056](connections/iec-62056.md)
+- [Меркурий 230](connections/mercury-230.md)
+- [DCON](connections/dcon.md)
 
-## Содержание раздела
+## IoT-соединения
 
-- [Модель проекта: объекты, прототипы, поля](project-model.md) — Как устроен проект FP: дерево объектов, прототипы, поля и пути.
-- [Язык запросов](query-language.md) — Синтаксис запросов к БД проекта: get … from … where … format.
-- [Связь с оборудованием](connections/README.md) — Как подключить ПЛК и внешние системы. Список поддерживаемых протоколов.
-- [Архивы](archives.md) — Как настроить историзацию сигналов и читать архивы.
-- [Настройка тревог](alarms.md) — Как описать условия тревог, приоритеты и уведомления.
-- [Расчёты (fp-calculation)](calculations.md) — Как задавать формулы над сигналами: входы, выходы, выражения.
-- [Серверные скрипты](scripts.md) — Логика прототипов на сервере: обработчики on_create, on_edit, on_delete, on_cycle.
-- [Топологическая раскраска схем (graph_engine)](graph-engine.md) — Как настроить раскраску электросхемы: под напряжением / отключено / заземлено.
-- [Экраны и мнемосхемы](screens/README.md) — Как строится веб-интерфейс проекта: схемы, элементы, переменные, события.
-- [Версионирование проекта (fp_git)](versioning.md) — Как хранить проект в Git: выгрузка, commit, push, pull, импорт в БД.
-- [API платформы](api/README.md) — Программный доступ к платформе: JSON API, CRUD объектов, архивы.
+- [Общие сведения](connections/iot.md)
+- [HTTP](connections/iot-http.md)
+- [MQTT](connections/iot-mqtt.md)
+- [WebSocket](connections/iot-websocket.md)
+- [Источники](connections/iot-sources.md)
+- [Действия](connections/iot-actions.md)
 
-## См. также
+## Архивы и тревоги
 
-<!-- TODO: ссылки на связанные страницы -->
+- [Архивы](archives.md)
+- [Агрегаты](aggregates.md)
+- [Сообщения и тревоги](alarms.md)
+- [Советчик диспетчера](dispatcher-advisor.md)
+
+## Расчёты и скрипты
+
+- [Расчёты](calculations.md)
+- [Топологическая раскраска схем (graph_engine)](graph-engine.md)
+- [Пользовательские скрипты](scripts.md)
+- [Библиотечные модули](library-modules.md)
+- [Язык запросов](query-language.md)
+- [Диагностика объектов Runtime](runtime-diagnostics.md)
+
+## Экраны и мнемосхемы
+
+- [Редактор мнемосхем](screens/editor.md)
+- [Готовые UI-элементы](screens/ui-elements.md)
+- [Графические элементы](screens/graphics.md)
+- [Кнопки и ввод значений](screens/controls.md)
+- [Выбор из списков](screens/lists.md)
+- [Стрелочные и линейные индикаторы](screens/gauges.md)
+- [Таблицы и временная шкала](screens/grid.md)
+- [Привязки и анимация](screens/bindings.md)
+- [Источники данных на схеме](screens/datasources.md)
+- [Скрипты и события](screens/events.md)
+- [Экраны и переходы](screens/navigation.md)
+- [Отчёты и печать экрана](screens/reports.md)
+- [Тревоги и тренды на экране](screens/alarms-trends.md)
+- [Библиотека изображений](screens/image-library.md)
+- [JS-библиотеки](screens/js-libraries.md)
+
+## Интеграции и API
+
+- [API платформы](api/README.md)
+- [API объектов (CRUD)](api/objects-crud.md)
+- [API архивов](api/archives-api.md)
+- [REST API](api/rest-api.md)
+- [Microsoft Power BI](integrations/power-bi.md)
+- [OPC UA: пример с Prosys](integrations/opc-ua-prosys.md)
+- [Загрузка данных в InfluxDB](integrations/influxdb.md)
+- [Шаблон прототипа InfluxDB](integrations/influxdb-template.md)
+- [PowerFactory Service](integrations/powerfactory.md)
