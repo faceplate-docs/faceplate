@@ -107,7 +107,6 @@
 | engineer/screens/alarms-trends.md | на проверке | `mnemo/alarms_trends.md` |
 | engineer/screens/image-library.md | на проверке | `mnemo/images.md` |
 | engineer/screens/js-libraries.md | на проверке | `project_logic/js_library/js_library.md` |
-| engineer/api/rest-api.md | на проверке | `integrations/rest api/rest api.md` |
 | engineer/integrations/power-bi.md | на проверке | `integrations/powerbi/powerbi.md` |
 | engineer/integrations/opc-ua-prosys.md | на проверке | `integrations/opc_ua/opc_ua_client.md` |
 | engineer/integrations/influxdb.md | на проверке | `integrations/influxdb/influxdb.md` |

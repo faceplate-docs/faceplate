@@ -88,7 +88,6 @@
 - [API платформы](api/README.md)
 - [API объектов (CRUD)](api/objects-crud.md)
 - [API архивов](api/archives-api.md)
-- [REST API](api/rest-api.md)
 - [Microsoft Power BI](integrations/power-bi.md)
 - [OPC UA: пример с Prosys](integrations/opc-ua-prosys.md)
 - [Загрузка данных в InfluxDB](integrations/influxdb.md)
