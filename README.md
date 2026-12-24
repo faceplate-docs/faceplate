@@ -25,9 +25,8 @@ and deployed (MkDocs + Material, Docker or GitHub Pages).
 
 ## Repository structure
 
-Each topic lives in its own folder with its images next to the page. The
-English and Russian trees are organised the same way, but some file and
-folder names differ between the languages.
+The English tree still uses the earlier layout; the Russian tree follows
+[PLAN.md](PLAN.md).
 
 ```
 docs/
@@ -93,68 +92,18 @@ docs/
 │   │   ├── images/  (10 files)
 │   │   └── Storage_en.md
 │   └── readme.md
-├── ru/
-│   ├── git/
-│   │   └── git_ru.md
-│   ├── historian/
-│   │   └── historian_server.md
-│   ├── IoT/
-│   │   ├── images/  (15 files)
-│   │   └── IoT.docx.md
-│   ├── machine_learning/
-│   │   ├── forecasting_models_ru.md
-│   │   └── project_export_ru.md
-│   ├── plc_connections/
-│   │   ├── images/  (63 files)
-│   │   ├── diagnostics_ru.md
-│   │   ├── general_ru.md
-│   │   ├── old_plc_opcua_client_connection_ru.md
-│   │   ├── old_plc_opcua_server_connection_ru.md
-│   │   ├── old_plc_s7_connection_ru.md
-│   │   ├── plc_ethernet_ip_connection_ru.md
-│   │   ├── plc_iec101_client_connection_ru.md
-│   │   ├── plc_iec101_server_connection_ru.md
-│   │   ├── plc_iec104_client_connection_ru.md
-│   │   ├── plc_iec104_server_connection_ru.md
-│   │   ├── plc_mbus_connection_ru.md
-│   │   ├── plc_modbus_connection_ru.md
-│   │   ├── plc_opcda_connection_ru.md
-│   │   ├── plc_snmp_connection_ru.md
-│   │   └── transformation_ru.md
-│   ├── PowerBI_ru/
-│   │   ├── images/  (1 file)
-│   │   └── PowerBi_FP_ru.md
-│   ├── Project_strucure/
-│   │   ├── images/  (9 files)
-│   │   └── FACEPLATE-start.md
-│   ├── Redundancy/
-│   │   ├── images/  (6 files)
-│   │   └── Redundancy_ru.md
-│   ├── samples/
-│   │   ├── connectivity/
-│   │   │   ├── influxdb/
-│   │   │   │   └── influxdb.md
-│   │   │   ├── opc_ua_client/
-│   │   │   │   └── opc_ua_client.md
-│   │   │   ├── powerbi/
-│   │   │   │   └── powerbi_ru.md
-│   │   │   └── rest api/
-│   │   │       └── rest api.md
-│   │   ├── prptotypes/
-│   │   │   ├── influxdb/
-│   │   │   │   └── influxdb.md
-│   │   │   ├── pump/
-│   │   │   │   └── pump.md
-│   │   │   └── sensor/
-│   │   │       └── sensor.md
-│   │   └── deploy as docker.md
-│   ├── storage/
-│   │   ├── images/  (10 files)
-│   │   └── Storage_ru.md
-│   ├── Git в Faceplate.md
-│   ├── readme.md
-│   ├── title.md
-│   └── Архивы и Тренды.md
+├── ru/                    (Russian, the 4.0 release structure)
+│   ├── overview/          what FACEPLATE is, its interfaces
+│   ├── operator/          operator guide
+│   ├── engineer/          project engineer guide
+│   │   ├── api/
+│   │   ├── connections/
+│   │   ├── integrations/
+│   │   └── screens/
+│   ├── admin/             administrator guide
+│   ├── reference/         summary tables
+│   ├── assets/            images, by section and page
+│   └── README.md          table of contents
 └── source/
     ├── git_ru.docx
     ├── iot_ru.docx

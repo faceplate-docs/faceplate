@@ -1,68 +1,146 @@
 # План наполнения документации
 
-Статусы: `—` заглушка · `черновик` · `на проверке` · `готово`.
-Приоритет: **1** — материал уже есть, переносим и дорабатываем; **2** — нужно собрать из кода и проекта; **3** — нужны скриншоты и проверка на стенде.
+Выпуск 4.0 — только русская версия. Статусы: `—` заглушка · `черновик` · `на проверке` · `готово`.
 
-Источники — материалы из рабочей папки `faceplate` (не входят в репозиторий).
+Колонка «Источник» указывает страницу в `docs/ru/` рабочей ветки `rev1.0-draft`, из которой перенесён материал.
 
-## Обзор
+## Нет материала
 
-| Страница | Пр. | RU | EN | Источники |
-|---|---|---|---|---|
-| overview/README.md | 1 | — | — | `Faceplate_brochure.md`, `00 Обзор проекта.md` |
-| overview/architecture.md | 1 | — | — | `00 Обзор проекта.md` (список приложений `apps/*`), брошюра (стек) |
-| overview/glossary.md | 1 | черновик | — | — |
+Эти страницы есть в структуре, но пусты. На сайт они не попадают, пока перечислены в `exclude_docs` файла `mkdocs.ru.yml`.
 
-## Оператору
+| Страница | Тема | RU | Откуда взять |
+|---|---|---|---|
+| overview/architecture.md | Архитектура | — | исходники, `overview/README.md` |
+| operator/monitoring.md | Мониторинг объектов | — | стенд |
+| operator/control.md | Управление оборудованием | — | стенд |
+| operator/reports.md | Отчёты и выгрузка данных | — | стенд, `engineer/screens/reports.md` |
+| engineer/query-language.md | Язык запросов | — | исходники |
+| engineer/graph-engine.md | Топологическая раскраска схем (graph_engine) | — | исходники |
+| engineer/screens/ui-elements.md | Готовые UI-элементы | — | исходники, стенд |
+| engineer/api/README.md | API платформы | — | исходники |
+| engineer/api/objects-crud.md | API объектов (CRUD) | — | исходники |
+| engineer/api/archives-api.md | API архивов | — | исходники |
+| admin/requirements.md | Системные требования | — | `overview/interfaces.md`, стенд |
+| admin/installation.md | Установка | — | исходники (сборка релиза), стенд |
+| admin/configuration.md | Конфигурация | — | исходники, стенд |
+| admin/projects.md | Проекты и запуск на чистой БД | — | стенд |
+| admin/backup-restore.md | Резервное копирование и восстановление | — | стенд |
+| reference/changelog.md | История изменений | — | история релизов |
 
-| Страница | Пр. | RU | EN | Источники |
-|---|---|---|---|---|
-| operator/getting-started.md | 3 | — | — | стенд |
-| operator/monitoring.md | 3 | — | — | экран `monitoring_objects` (`fp_grid`), стенд |
-| operator/control.md | 3 | — | — | `Faceplate_pump_control.md` (пульт управления) |
-| operator/alarms.md | 3 | — | — | стенд, `fp_alarm` |
-| operator/trends.md | 3 | — | — | стенд, виджет `rt.js` |
-| operator/reports.md | 2 | — | — | выгрузка архивов в CSV/JSON |
+## Перенесено из рабочей ветки
 
-## Инженеру проекта
+### Общие сведения
 
-| Страница | Пр. | RU | EN | Источники |
-|---|---|---|---|---|
-| engineer/project-model.md | 2 | — | — | код `fp`, заметки по путям `/root/FP/...` |
-| engineer/query-language.md | 2 | — | — | `Faceplate_API_Reference.docx`, примеры запросов `get … from … where` |
-| engineer/connections/* | 2 | — | — | код `git/fp/apps/fp_*` (протоколы) |
-| engineer/archives.md | 1 | — | — | `fp_archive_module.md`, `fp_userlib_archive_handler`, `archive_filter_example.json` |
-| engineer/alarms.md | 2 | — | — | код `fp_alarm` |
-| engineer/calculations.md | 2 | — | — | код `fp_calculation`, заметки по полю `script` |
-| engineer/scripts.md | 2 | — | — | `fp_prototype_SE_node.erl`, `fp_script`, `fp_script_js` |
-| engineer/graph-engine.md | 1 | — | — | `fp_graph_engine/fp_graph_engine.md` |
-| engineer/screens/README.md | 2 | — | — | схемы проекта |
-| engineer/screens/grid.md | 1 | — | — | `fp_grid/*.scn`, документ `fp_grid_style.md` |
-| engineer/screens/js-libraries.md | 1 | — | — | заметки по `fp.rt.load_library`, `tagSubscribe`, записи полей |
-| engineer/screens/ui-elements.md | 1 | — | — | `fp_ui/README.md`, документ `fp_ui_style.md` |
-| engineer/versioning.md | 1 | — | — | `fp_git_module_api.md`, `fp_git_ui/README.md` |
-| engineer/api/README.md | 1 | — | — | `Faceplate_API_Reference.docx` |
-| engineer/api/objects-crud.md | 1 | — | — | `Faceplate_API_CRUD_Examples.docx` |
-| engineer/api/archives-api.md | 1 | — | — | `fp_archive_read_write_api.md`, `fp_userlib_system_utils.md` |
+| Страница | RU | Источник |
+|---|---|---|
+| overview/README.md | на проверке | `readme.md` |
+| overview/interfaces.md | на проверке | `general/interfaces/interfaces.md` |
 
-## Администратору
+### Руководство оператора
 
-| Страница | Пр. | RU | EN | Источники |
-|---|---|---|---|---|
-| admin/requirements.md | 2 | — | — | брошюра (масштаб), стенд |
-| admin/installation.md | 2 | — | — | `bin/faceplate foreground`, шаблон systemd |
-| admin/configuration.md | 2 | — | — | конфиги релиза (DB, FP_TS, logs, порты) |
-| admin/docker.md | 2 | — | — | схема запуска в контейнерах, Dockge |
-| admin/projects.md | 2 | — | — | схема переключения проектов |
-| admin/users-access.md | 2 | — | — | код `fp_auth` |
-| admin/replication.md | 2 | — | — | код `fp_replica`, брошюра (DataBridge) |
-| admin/backup-restore.md | 3 | — | — | стенд |
-| admin/upgrade.md | 3 | — | — | стенд |
-| admin/troubleshooting.md | 2 | — | — | `fp_graph_engine.md` (отладка из шелла), опыт поддержки |
+| Страница | RU | Источник |
+|---|---|---|
+| operator/getting-started.md | на проверке | `operator/desktop.md` |
+| operator/status.md | на проверке | `operator/status.md` |
+| operator/trends.md | на проверке | `data_storage/archives/trends.md` |
+| operator/playback.md | на проверке | `operator/playback.md` |
 
-## Справочник
+### Руководство инженера проекта
 
-| Страница | Пр. | RU | EN | Источники |
-|---|---|---|---|---|
-| reference/protocols.md | 2 | черновик | — | код `git/fp/apps` |
-| reference/changelog.md | 3 | черновик | — | история релизов |
+| Страница | RU | Источник |
+|---|---|---|
+| engineer/project-model.md | на проверке | `project_objects/object_model/object_model.md` |
+| engineer/general-view.md | на проверке | `general/general_view/general_view.md` |
+| engineer/prototypes.md | на проверке | `project_objects/prototypes/prototypes.md` |
+| engineer/primitives.md | на проверке | `project_objects/primitives/primitives.md` |
+| engineer/catalogs.md | на проверке | `project_objects/catalogs/catalogs.md` |
+| engineer/localization.md | на проверке | `project_objects/localization/localization.md` |
+| engineer/import-export.md | на проверке | `project_objects/import_export/import_export.md` |
+| engineer/versioning.md | на проверке | `administration/git/git.md` |
+| engineer/connections/README.md | на проверке | `data_collection/plc_connections/index.md` |
+| engineer/connections/getting-started.md | на проверке | `data_collection/plc_connections/general.md` |
+| engineer/connections/bindings.md | на проверке | `data_collection/plc_connections/bindings.md` |
+| engineer/connections/transformation.md | на проверке | `data_collection/plc_connections/transformation.md` |
+| engineer/connections/diagnostics.md | на проверке | `data_collection/plc_connections/diagnostics.md` |
+| engineer/connections/modbus.md | на проверке | `data_collection/plc_connections/plc_modbus_connection.md` |
+| engineer/connections/iec-101-client.md | на проверке | `data_collection/plc_connections/plc_iec101_client_connection.md` |
+| engineer/connections/iec-101-server.md | на проверке | `data_collection/plc_connections/plc_iec101_server_connection.md` |
+| engineer/connections/iec-104-client.md | на проверке | `data_collection/plc_connections/plc_iec104_client_connection.md` |
+| engineer/connections/iec-104-server.md | на проверке | `data_collection/plc_connections/plc_iec104_server_connection.md` |
+| engineer/connections/iec-reference.md | на проверке | `data_collection/plc_connections/iec_reference.md` |
+| engineer/connections/opc-ua-client.md | на проверке | `data_collection/plc_connections/old_plc_opcua_client_connection.md` |
+| engineer/connections/opc-ua-server.md | на проверке | `data_collection/plc_connections/old_plc_opcua_server_connection.md` |
+| engineer/connections/opc-da.md | на проверке | `data_collection/plc_connections/plc_opcda_connection.md` |
+| engineer/connections/s7.md | на проверке | `data_collection/plc_connections/old_plc_s7_connection.md` |
+| engineer/connections/ethernet-ip.md | на проверке | `data_collection/plc_connections/plc_ethernet_ip_connection.md` |
+| engineer/connections/snmp.md | на проверке | `data_collection/plc_connections/plc_snmp_connection.md` |
+| engineer/connections/m-bus.md | на проверке | `data_collection/plc_connections/plc_mbus_connection.md` |
+| engineer/connections/iec-62056.md | на проверке | `data_collection/plc_connections/plc_iec62056_connection.md` |
+| engineer/connections/mercury-230.md | на проверке | `data_collection/plc_connections/plc_mercury230_connection.md` |
+| engineer/connections/dcon.md | на проверке | `data_collection/plc_connections/plc_dcon_connection.md` |
+| engineer/connections/iot.md | на проверке | `data_collection/IoT/IoT.md` |
+| engineer/connections/iot-http.md | на проверке | `data_collection/IoT/http.md` |
+| engineer/connections/iot-mqtt.md | на проверке | `data_collection/IoT/mqtt.md` |
+| engineer/connections/iot-websocket.md | на проверке | `data_collection/IoT/websocket.md` |
+| engineer/connections/iot-sources.md | на проверке | `data_collection/IoT/sources.md` |
+| engineer/connections/iot-actions.md | на проверке | `data_collection/IoT/actions.md` |
+| engineer/archives.md | на проверке | `data_storage/archives/archives.md` |
+| engineer/aggregates.md | на проверке | `data_storage/archives/aggregates.md` |
+| engineer/alarms.md | на проверке | `alarms/alarm/alarm.md` |
+| engineer/dispatcher-advisor.md | на проверке | `alarms/dsf/dsf.md` |
+| engineer/calculations.md | на проверке | `project_logic/calculation/calculation.md` |
+| engineer/scripts.md | на проверке | `project_logic/user_script/user_script.md` |
+| engineer/library-modules.md | на проверке | `project_logic/library_modules/library_modules.md` |
+| engineer/runtime-diagnostics.md | на проверке | `administration/diagnostics/diagnostics.md` |
+| engineer/screens/editor.md | на проверке | `mnemo/editor.md` |
+| engineer/screens/graphics.md | на проверке | `mnemo/graphics.md` |
+| engineer/screens/controls.md | на проверке | `mnemo/controls.md` |
+| engineer/screens/lists.md | на проверке | `mnemo/lists.md` |
+| engineer/screens/gauges.md | на проверке | `mnemo/gauges.md` |
+| engineer/screens/grid.md | на проверке | `mnemo/tables.md` |
+| engineer/screens/bindings.md | на проверке | `mnemo/bindings.md` |
+| engineer/screens/datasources.md | на проверке | `mnemo/datasources.md` |
+| engineer/screens/events.md | на проверке | `mnemo/events.md` |
+| engineer/screens/navigation.md | на проверке | `mnemo/screens.md` |
+| engineer/screens/reports.md | на проверке | `mnemo/reports.md` |
+| engineer/screens/alarms-trends.md | на проверке | `mnemo/alarms_trends.md` |
+| engineer/screens/image-library.md | на проверке | `mnemo/images.md` |
+| engineer/screens/js-libraries.md | на проверке | `project_logic/js_library/js_library.md` |
+| engineer/api/rest-api.md | на проверке | `integrations/rest api/rest api.md` |
+| engineer/integrations/power-bi.md | на проверке | `integrations/powerbi/powerbi.md` |
+| engineer/integrations/opc-ua-prosys.md | на проверке | `integrations/opc_ua/opc_ua_client.md` |
+| engineer/integrations/influxdb.md | на проверке | `integrations/influxdb/influxdb.md` |
+| engineer/integrations/influxdb-template.md | на проверке | `prototype_templates/influxdb/influxdb.md` |
+| engineer/integrations/powerfactory.md | на проверке | `integrations/powerfactory_service/powerfactory_service.md` |
+
+### Руководство администратора
+
+| Страница | RU | Источник |
+|---|---|---|
+| admin/docker.md | на проверке | `general/docker/deploy as docker.md` |
+| admin/start-stop.md | на проверке | `administration/start_stop/start_stop.md` |
+| admin/license.md | на проверке | `administration/license/license.md` |
+| admin/network.md | на проверке | `administration/network/network.md` |
+| admin/login.md | на проверке | `access/login.md` |
+| admin/users-access.md | на проверке | `access/users.md` |
+| admin/roles.md | на проверке | `access/roles.md` |
+| admin/external-auth.md | на проверке | `access/external_auth.md` |
+| admin/storage.md | на проверке | `data_storage/storage/storage.md` |
+| admin/historian.md | на проверке | `data_storage/historian/historian_server.md` |
+| admin/nodes.md | на проверке | `administration/nodes/nodes.md` |
+| admin/redundancy.md | на проверке | `administration/redundancy/redundancy.md` |
+| admin/replication.md | на проверке | `administration/replica/replica.md` |
+| admin/troubleshooting.md | на проверке | `administration/logs/logs.md` |
+| admin/ecomet.md | на проверке | `administration/ecomet/ecomet.md` |
+| admin/upgrade.md | на проверке | `administration/update/update.md` |
+| admin/upgrade-major.md | на проверке | `administration/update/major.md` |
+| admin/upgrade-minor.md | на проверке | `administration/update/minor.md` |
+| admin/hotfix.md | на проверке | `administration/update/hotfix.md` |
+
+## Не перенесено
+
+| Страница в `rev1.0-draft` | Причина |
+|---|---|
+| `integrations/powerbi/PowerBi_FP.md` | удалена из `main` как устаревшая |
+| `machine_learning/forecasting_models.md`, `machine_learning/project_export.md` | удалены из `main` как устаревшие, в тексте остались TODO |
+| `prototype_templates/pump/pump.md`, `prototype_templates/sensor/sensor.md` | текст повторяет страницу шаблона InfluxDB, описания самих шаблонов нет |
