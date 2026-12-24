@@ -152,9 +152,8 @@ connection.application("fp_json", "get_server_time", {},
 
 - [API объектов (CRUD)](objects-crud.md) — создание, чтение, изменение и удаление объектов.
 - [API архивов](archives-api.md) — чтение исторических данных.
-- [REST API](rest-api.md) — обмен по HTTP.
 
-<!-- TODO: адресов /api и /history/read из rest-api.md в исходниках 4.0.7 нет, подтвердить у разработчиков -->
+Чтобы принимать HTTP-запросы внешних систем, создайте в проекте HTTP-сервер, см. [«HTTP-соединения»](../connections/iot-http.md).
 
 ## См. также
 

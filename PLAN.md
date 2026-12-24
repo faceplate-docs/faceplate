@@ -107,7 +107,6 @@
 | engineer/screens/alarms-trends.md | на проверке | `mnemo/alarms_trends.md` |
 | engineer/screens/image-library.md | на проверке | `mnemo/images.md` |
 | engineer/screens/js-libraries.md | на проверке | `project_logic/js_library/js_library.md` |
-| engineer/api/rest-api.md | на проверке | `integrations/rest api/rest api.md` |
 | engineer/integrations/power-bi.md | на проверке | `integrations/powerbi/powerbi.md` |
 | engineer/integrations/opc-ua-prosys.md | на проверке | `integrations/opc_ua/opc_ua_client.md` |
 | engineer/integrations/influxdb.md | на проверке | `integrations/influxdb/influxdb.md` |
@@ -143,5 +142,6 @@
 | Страница в `rev1.0-draft` | Причина |
 |---|---|
 | `integrations/powerbi/PowerBi_FP.md` | удалена из `main` как устаревшая |
+| `integrations/rest api/rest api.md` | описанных адресов `/api` и `/history/read` нет в версии 4.0.7 |
 | `machine_learning/forecasting_models.md`, `machine_learning/project_export.md` | удалены из `main` как устаревшие, в тексте остались TODO |
 | `prototype_templates/pump/pump.md`, `prototype_templates/sensor/sensor.md` | текст повторяет страницу шаблона InfluxDB, описания самих шаблонов нет |
