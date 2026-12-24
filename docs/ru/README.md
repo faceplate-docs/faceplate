@@ -31,6 +31,7 @@
 - [Каталоги](engineer/catalogs.md)
 - [Локализация](engineer/localization.md)
 - [Импорт и экспорт проекта](engineer/import-export.md)
+- [Импорт проекта из файла](engineer/import-project.md)
 - [Версионирование проекта (Git)](engineer/versioning.md)
 
 ### Связь с оборудованием

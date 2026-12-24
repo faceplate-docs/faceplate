@@ -15,6 +15,7 @@
 | operator/reports.md | Отчёты и выгрузка данных | черновик | вычитка |
 | engineer/screens/ui-elements.md | Готовые UI-элементы | черновик | вычитка |
 | overview/architecture.md | Архитектура | черновик | подтверждение разработчиков |
+| engineer/import-project.md | Импорт проекта из файла | черновик | импорт полного проекта на стенде |
 | engineer/query-language.md | Язык запросов | черновик | полный список функций ECOMET |
 | engineer/graph-engine.md | Топологическая раскраска схем (graph_engine) | черновик | снимки, обмен между двумя узлами |
 | engineer/api/README.md | API платформы | черновик | подключение внешней программы |

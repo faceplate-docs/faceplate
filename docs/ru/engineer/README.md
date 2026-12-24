@@ -13,6 +13,7 @@
 - [Каталоги](catalogs.md)
 - [Локализация](localization.md)
 - [Импорт и экспорт проекта](import-export.md)
+- [Импорт проекта из файла](import-project.md)
 - [Версионирование проекта (Git)](versioning.md)
 
 ## Связь с оборудованием
