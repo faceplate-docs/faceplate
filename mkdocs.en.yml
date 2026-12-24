@@ -40,7 +40,6 @@ nav:
       - Archives: Archives/Archives.md
       - Historian server: historian/historian_server_en.md
   - Integrations:
-      - Microsoft Power BI: PowerBI_en/PowerBi_FP_en.md
       - REST API interface: quick_start/connectivity/rest api/rest api.md
       - OPC UA client (quick start): quick_start/connectivity/opc_ua/opc_ua_client.md
       - Power BI (quick start): quick_start/connectivity/powerbi/powerbi_en.md

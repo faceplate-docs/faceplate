@@ -101,7 +101,6 @@ Release 4.0 is documented in Russian. The English pages below describe earlier m
 - [Historian server](docs/en/historian/historian_server_en.md)
 
 ### Integrations
-- [Microsoft Power BI](docs/en/PowerBI_en/PowerBi_FP_en.md)
 - [REST API interface](<docs/en/quick_start/connectivity/rest api/rest api.md>)
 - [OPC UA client (quick start)](docs/en/quick_start/connectivity/opc_ua/opc_ua_client.md)
 - [Power BI (quick start)](docs/en/quick_start/connectivity/powerbi/powerbi_en.md)
