@@ -142,5 +142,6 @@
 | Страница в `rev1.0-draft` | Причина |
 |---|---|
 | `integrations/powerbi/PowerBi_FP.md` | удалена из `main` как устаревшая |
+| `integrations/rest api/rest api.md` | описанных адресов `/api` и `/history/read` нет в версии 4.0.7 |
 | `machine_learning/forecasting_models.md`, `machine_learning/project_export.md` | удалены из `main` как устаревшие, в тексте остались TODO |
 | `prototype_templates/pump/pump.md`, `prototype_templates/sensor/sensor.md` | текст повторяет страницу шаблона InfluxDB, описания самих шаблонов нет |
