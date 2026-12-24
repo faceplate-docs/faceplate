@@ -74,8 +74,8 @@ wss://<сервер>:9443/websocket
 
 | Модуль | Функция | Что возвращает |
 |---|---|---|
-| `fp_json` | `get_server_time` | Время сервера |
-| `fp_json` | `get_version` | Версию FACEPLATE |
+| `fp_json` | `get_server_time` | Время сервера по UTC строкой: `"2026-12-24T09:33:23.962Z"` |
+| `fp_json` | `get_version` | Версию FACEPLATE: `"4.0.7"` |
 | `fp_json` | `get_servers` | Узлы кластера |
 | `fp_json` | `read_archives`, `get_points`, `get_tags_archive` | Данные архивов, см. [«API архивов»](archives-api.md) |
 | `fp_archive` | `get_aggregates`, `get_available_aggregates` | Агрегаты, см. [«API архивов»](archives-api.md#get_aggregates) |
@@ -87,10 +87,24 @@ wss://<сервер>:9443/websocket
 Подписку отправляют действием `query`:
 
 ```
-SUBSCRIBE '<имя>' get .oid, value from project where .oid=$oid('/root/FP/PROJECT/station/pressure') format $to_json
+SUBSCRIBE '<имя>' get .oid, pressure from project where .oid=$oid('/root/FP/PROJECT/station/pump_1') format $to_json
 ```
 
-`<имя>` выбирает клиент, оно не должно повторяться в одном соединении. Веб-интерфейс берёт для имени номер запроса `id`, делайте так же. Когда объект появляется, меняется или перестаёт подходить под условие, сервер сам присылает событие с действием `create`, `update` или `delete`. Отписка: `unsubscribe '<имя>'`.
+`<имя>` выбирает клиент, оно не должно повторяться в одном соединении. Веб-интерфейс берёт для имени номер запроса `id`, делайте так же. Сервер отвечает `ok`, а затем сам присылает события. Их поле `id` равно имени подписки:
+
+```json
+{"id": "<имя>", "type": "ok", "result": {
+  "action": "update", "oid": "{131165,1}", "fields": {"pressure": 4.5}
+}}
+```
+
+| `action` | Когда приходит |
+|---|---|
+| `create` | Сразу после подписки для каждого подходящего объекта, со всеми полями. Потом — когда появляется новый |
+| `update` | Поле изменилось. В `fields` только изменённые поля |
+| `delete` | Объект удалён или перестал подходить под условие |
+
+ Отписка: `unsubscribe '<имя>'`.
 
 ### Вызов с экрана
 
@@ -124,8 +138,11 @@ connection.application("fp_json", "get_server_time", {},
 
 | Причина | Что значит |
 |---|---|
-| `invalid_request` | Сообщение не разобрано: нет `action`, неизвестное действие или не те параметры |
-| `invalid_application` | Нет такого модуля или функции |
+| `invalid_request` | Неизвестное действие или не те параметры |
+| `{invalid_application, …}` | Нет такого модуля или функции, в тексте указаны их имена |
+| `{1, ecomet_ql_parser, …}` | Ошибка в тексте запроса. После `syntax error before:` указано место |
+| `{not_unique, …}` | `create`: в папке уже есть объект с таким именем |
+| `not_exists` | Объекта нет или он уже удалён |
 | `access_denied` | У пользователя нет прав |
 | `different_pattern` | `edit_or_create` нашёл объект с тем же именем, но другого типа |
 
