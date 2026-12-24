@@ -141,7 +141,7 @@ async function(VARS, State) {
 
 Показания должны относиться к одной станции и сопоставимому времени. Скрипт не обнаружит скрытый сброс счётчика, если к следующему опросу тот уже вырос выше прежнего показания. При отсутствии прироста объёма энергия этого интервала не переносится в следующий расчёт. Числовые строки и логические значения намеренно отклоняются.
 
-Практический контекст показателя — контроль энергоэффективности водоснабжения и опреснения, описанный в материалах [AVEVA о водоснабжении](https://www.aveva.com/en/our-industrial-life/type/podcast/smart-water-for-a-changing-environment/) и [энергозатратах опреснения](https://www.aveva.com/en/our-industrial-life/type/article/deep-sea-desalination-pods-cleaner-cheaper-water/). Функция и правила обработки сбросов здесь разработаны для учебного примера Faceplate.
+Практический контекст показателя — контроль энергоэффективности водоснабжения и опреснения, описанный в материалах [AVEVA о водоснабжении](https://www.aveva.com/en/our-industrial-life/type/podcast/smart-water-for-a-changing-environment/) и [энергозатратах опреснения](https://www.aveva.com/en/our-industrial-life/type/article/deep-sea-desalination-pods-cleaner-cheaper-water/). Функция и правила обработки сбросов здесь разработаны для учебного примера FACEPLATE.
 
 ## Скользящее среднее вибрации на Erlang
 
