@@ -57,7 +57,7 @@ At the top are the path of the open folder and the `..` button to go one level u
 | **create** | Create an object in the open folder |
 | **edit** | Open the properties of the object marked with a check box |
 | **delete** | Delete the marked object |
-| **query** | Open the database query window |
+| **query** | Open the database query window, see [ECOMET query language](../../data_storage/ecomet_query/ecomet_query.md) |
 
 ## HTTPS for the page
 

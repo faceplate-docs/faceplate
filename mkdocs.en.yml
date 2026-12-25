@@ -60,6 +60,8 @@ nav:
       - Trends: data_storage/archives/trends.md
       - Aggregates: data_storage/archives/aggregates.md
       - Historian server: data_storage/historian/historian_server.md
+      - ECOMET query language: data_storage/ecomet_query/ecomet_query.md
+      - ECOMET queries from an external program: data_storage/ecomet_query/ecomet_websocket.md
   - Alarms and events:
       - Messages and alarms: alarms/alarm/alarm.md
       - Dispatcher advisor: alarms/dsf/dsf.md

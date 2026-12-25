@@ -89,6 +89,7 @@ FACEPLATE бір серверде немесе бірнеше түйіннен �
 | Көптілділік | Интерфейс пен жоба мәтіндері қазақ, орыс және ағылшын тілдерінде | [«Локализация»](project_objects/localization/localization.md) |
 | Қатынау | Тіркелгілер, рөлдер, бумалар мен экрандарға құқықтар | [«Пайдаланушылар»](access/users.md), [«Рөлдер және кіру құқықтары»](access/roles.md) |
 | Кластер және сақтау | Бірнеше түйін, нысандарды бөлу, дерекқор көшірмелері, жобалар арасында деректер алмасу | [«Кластер түйіндері»](administration/nodes/nodes.md), [«Қоймалар»](data_storage/storage/storage.md), [«Replication in Faceplate»](../en/administration/replica/replica.md) |
+| Деректерді іріктеу | Жоба дерекқорына сұраулар: іздеу, қорытынды мәндер, өзгерту, сыртқы жүйеге беру | [«ECOMET сұрау тілі»](data_storage/ecomet_query/ecomet_query.md), [«Сыртқы бағдарламадан ECOMET сұраулары»](data_storage/ecomet_query/ecomet_websocket.md) |
 | Жобаны көшіру | Бүкіл жобаны немесе буманы экспорттау және импорттау, Git-тегі жоба нұсқалары | [«Жобаны импорттау және экспорттау»](project_objects/import_export/import_export.md), [«Git in Faceplate»](../en/administration/git/git.md) |
 
 ## Алғашқы қадамдар

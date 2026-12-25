@@ -121,6 +121,10 @@ docs/
 │   │   │   ├── aggregates.md
 │   │   │   ├── archives.md
 │   │   │   └── trends.md
+│   │   ├── ecomet_query/
+│   │   │   ├── images/  (5 files)
+│   │   │   ├── ecomet_query.md
+│   │   │   └── ecomet_websocket.md
 │   │   ├── historian/
 │   │   │   └── historian_server.md
 │   │   └── storage/
@@ -303,6 +307,10 @@ docs/
 │   │   │   ├── aggregates.md
 │   │   │   ├── archives.md
 │   │   │   └── trends.md
+│   │   ├── ecomet_query/
+│   │   │   ├── images/  (5 files)
+│   │   │   ├── ecomet_query.md
+│   │   │   └── ecomet_websocket.md
 │   │   ├── historian/
 │   │   │   └── historian_server.md
 │   │   └── storage/
@@ -464,6 +472,8 @@ favicon and brand stylesheet), `tools/` (site build and link checker),
 - [Trends: viewing and exporting history](docs/en/data_storage/archives/trends.md)
 - [Aggregates: calculating and exporting indicators](docs/en/data_storage/archives/aggregates.md)
 - [Historian server](docs/en/data_storage/historian/historian_server.md)
+- [ECOMET query language](docs/en/data_storage/ecomet_query/ecomet_query.md)
+- [ECOMET queries from an external program](docs/en/data_storage/ecomet_query/ecomet_websocket.md)
 
 ### Alarms and events
 - [Messages and alarms](docs/en/alarms/alarm/alarm.md)

@@ -89,6 +89,7 @@ Each capability is described in its own document.
 | Multilingualism | Interface and project texts in Kazakh, Russian and English | [«Localization»](project_objects/localization/localization.md) |
 | Access | Accounts, roles, rights to folders and screens | [«Users»](access/users.md), [«Roles and access rights»](access/roles.md) |
 | Cluster and storage | Several nodes, distribution of objects, database copies, data exchange between projects | [«Cluster nodes»](administration/nodes/nodes.md), [«Storages»](data_storage/storage/storage.md), [«Replication in Faceplate»](administration/replica/replica.md) |
+| Data queries | Queries to the project database: search, totals, changes, transfer to an external system | [«ECOMET query language»](data_storage/ecomet_query/ecomet_query.md), [«ECOMET queries from an external program»](data_storage/ecomet_query/ecomet_websocket.md) |
 | Project transfer | Export and import of a whole project or a folder, project versions in Git | [«Project import and export»](project_objects/import_export/import_export.md), [«Git in Faceplate»](administration/git/git.md) |
 
 ## First steps

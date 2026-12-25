@@ -67,6 +67,8 @@ nav:
       - Тренды: data_storage/archives/trends.md
       - Агрегаты: data_storage/archives/aggregates.md
       - Historian-сервер: data_storage/historian/historian_server.md
+      - Язык запросов ECOMET: data_storage/ecomet_query/ecomet_query.md
+      - Запросы ECOMET из внешней программы: data_storage/ecomet_query/ecomet_websocket.md
   - Тревоги и события:
       - Сообщения и тревоги: alarms/alarm/alarm.md
       - Советчик диспетчера: alarms/dsf/dsf.md
